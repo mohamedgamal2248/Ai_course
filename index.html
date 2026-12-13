@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كورس الذكاء الاصطناعي للفريق</title>
-<meta name="claude:search" content="كورس تفاعلي باللغة العربية لتعليم الموظفين استخدام AI Agents وأدوات Claude وChatGPT وMuse في الشغل اليومي. فيه رسم متحرك لدورة عمل الـ Agent، مقارنة بين الأدوات، أداة لاختيار الأداة المناسبة لكل مهمة، مهارات الـ 4D، تقنيات Prompt Engineering قبل وبعد، مُنشئ Prompts، أمثلة لكل قسم، قاموس مصطلحات بالبحث، مكتبة كورسات مجانية ومفتوحة المصدر، قواعد الاستخدام الآمن، واختبار قصير. تصميم أبيض وأسود بلمسات صفراء، يشبه دليل تدريب داخلي أو onboarding course.">
+<meta name="claude:search" content="كورس تفاعلي باللغة العربية من ١٤ درس لتعليم الموظفين استخدام AI Agents وClaude وChatGPT وMuse من Meta وDola في Lark. كل درس فيه ملخص قصير وخطوات عملية يعلّم عليها المتعلم، وتمارين تصنيف وبطاقات مصطلحات، وتقدّمه بيتحفظ مع شهادة إتمام في الآخر. فيه كمان مُنشئ Prompts وأمثلة لكل قسم ومكتبة كورسات مجانية. تصميم أبيض وأسود بلمسات صفراء يشبه منصة تعليم أونلاين أو onboarding course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -68,8 +68,9 @@ nav.scroll a:hover,nav.scroll a.on{color:var(--ink);background:var(--con2)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 
 /* modules */
-.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:28px}
-.mods a{background:var(--bg);padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:background .2s}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-top:28px}
+.mods a{background:var(--bg);padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:background .2s,transform .2s;border-radius:18px;border:1.5px solid var(--line)}
+.mods a:hover{transform:translateY(-2px)}
 .mods a:hover{background:var(--con2)}
 .mods small{color:var(--mute);font-size:14px}
 .mods b{font-size:18px}
@@ -300,6 +301,93 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .mlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .mlinks a{color:#fff;border-color:#fff}
 
+/* ===== interactive layer ===== */
+.tool,.use,.crs,.pane,.d4,.term,.q,.tview,.part{box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px -12px rgba(0,0,0,.12);transition:transform .25s,box-shadow .25s}
+.tool:hover,.use:hover,.crs:hover,.d4:hover,.term:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 18px 40px -14px rgba(0,0,0,.2)}
+.lh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.lh .no{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.dark .lh .no,#muse .lh .no{background:#fff;color:#111}
+.lh .tm{font-size:14px;color:inherit;opacity:.75}
+.lh .ok{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#1d8a3a;color:#fff}
+.tldr{display:flex;gap:12px;align-items:flex-start;max-width:760px;margin:0 0 18px;padding:14px 18px;border-radius:16px;background:color-mix(in srgb,var(--acc) 28%,transparent);font-size:17px}
+.tldr b{flex:none;background:var(--acc);color:#111;padding:2px 10px;border-radius:999px;font-size:14px;margin-top:2px}
+.dark .tldr,#muse .tldr{background:rgba(255,230,0,.14)}
+.prac{margin-top:44px;background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,32px);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--acc)}
+.prac .ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.prac .ph h3{margin:0;font-size:24px}
+.prac .ph .cnt{margin-inline-start:auto;font-weight:700;font-size:15px}
+.pbar{height:8px;border-radius:9px;background:var(--con);margin:14px 0 6px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--ink);border-radius:9px;transition:width .4s}
+.stp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stp:last-of-type{border-bottom:0}
+.chk{width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--ink)}
+.chk[aria-pressed=true]{background:#1d8a3a;border-color:#1d8a3a;color:#fff}
+.stp .tx{font-size:16px;padding-top:9px}
+.stp .tx small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.stp .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.stp .acts a,.stp .acts button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.stp .acts button.y{background:var(--acc);border-color:var(--acc);color:#111}
+.stp textarea{width:100%;margin-top:10px;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:70px;resize:vertical}
+.pdone{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.pdone .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.pdone .msg{font-size:15px;color:var(--mute)}
+.done-burst{animation:pop .5s ease}
+@keyframes pop{40%{transform:scale(1.04)}}
+/* mini games */
+.game{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.gi{padding:12px 14px;border-radius:14px;background:var(--con2)}
+.gi p{margin:0 0 8px;font-size:15px}
+.gi .go{display:flex;flex-wrap:wrap;gap:6px}
+.gi .go button{min-height:38px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px}
+.gi .go button.r{background:#1d8a3a;border-color:#1d8a3a;color:#fff}
+.gi .go button.w{background:#fde8e6;border-color:#c0392b;color:#5a140c}
+.gi .fb{font-size:14px;margin-top:6px}
+.flash{border-radius:18px;background:var(--ink);color:var(--bg);padding:22px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.flash b{font-size:26px;direction:ltr}
+.flash p{margin:0 auto;font-size:16px}
+/* header ring + continue */
+.ring{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600}
+.ring svg{width:36px;height:36px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+@media(max-width:600px){.ring span{display:none}}
+.mods a{position:relative}
+.mods a.d{background:color-mix(in srgb,#1d8a3a 10%,var(--bg))}
+.mods a.d::after{content:"✓";position:absolute;top:14px;left:14px;width:26px;height:26px;border-radius:50%;background:#1d8a3a;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.mods a.nx{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--acc)}
+.cert{max-width:620px;margin:20px auto 0;border:2px solid var(--ink);border-radius:22px;padding:28px;text-align:center;background:var(--bg);box-shadow:8px 8px 0 var(--acc)}
+.cert h3{font-size:28px;margin:6px 0}
+.cert input{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-align:center;width:min(100%,320px)}
+
+/* lark */
+#lark{--lk:#3370ff}
+.lk-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:24px}
+.lk-facts div{border-radius:18px;padding:18px;background:color-mix(in srgb,var(--lk) 9%,var(--bg));font-size:15px}
+.lk-facts b{display:block;font-size:17px;margin-bottom:4px}
+.lk-apps{display:flex;gap:8px;overflow-x:auto;margin-top:36px;padding-bottom:6px}
+.lk-apps button{flex:none;min-height:48px;padding:8px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:600;display:flex;gap:8px;align-items:center}
+.lk-apps button i{width:22px;height:22px;border-radius:6px;display:inline-block}
+.lk-apps button[aria-selected=true]{border-color:var(--lk);background:var(--lk);color:#fff}
+.lk-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+@media(max-width:860px){.lk-view{grid-template-columns:1fr}}
+.win{border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:#fff;color:#1f2329;box-shadow:0 20px 40px -20px rgba(0,0,0,.25)}
+.win .tb{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f5f6f7;border-bottom:1px solid #e5e6eb;font-size:13px;font-weight:600}
+.win .tb s{width:10px;height:10px;border-radius:50%;background:#dee0e3}
+.win .tb em{font-style:normal;margin-inline-start:auto;padding:3px 10px;border-radius:999px;background:#3370ff;color:#fff;font-size:12px}
+.win .bd{padding:16px;min-height:230px;font-size:13px;display:flex;flex-direction:column;gap:10px}
+.win table{width:100%;border-collapse:collapse;font-size:12px}
+.win td,.win th{border:1px solid #e5e6eb;padding:5px 6px;text-align:start}
+.win th{background:#f5f6f7}
+.win .hl{background:#e1eaff}
+.win .dola{border-radius:14px;background:#f2f3ff;border:1px solid #d6dcff;padding:10px 12px}
+.win .dola b{color:#3370ff;font-size:12px;display:block}
+.win .ln{height:8px;border-radius:4px;background:#e5e6eb}
+.win .sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.win .sl div{aspect-ratio:16/9;border-radius:6px;background:#f5f6f7;border:1px solid #e5e6eb;padding:6px;font-size:10px;display:flex;flex-direction:column;gap:4px}
+.win .sl div.n{border-color:#3370ff;background:#e1eaff}
+.lk-steps ol{margin:0;padding-inline-start:22px;font-size:16px}
+.lk-steps li{margin-bottom:8px}
+.lk-steps h3{margin-bottom:8px}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -313,6 +401,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <a href="#fluency">الـ 4D</a>
       <a href="#tools">الأدوات الثلاثة</a>
       <a href="#muse">شرح Muse</a>
+      <a href="#lark">Dola في Lark</a>
       <a href="#pick">اختار الأداة</a>
       <a href="#prompt">كتابة الـ Prompt</a>
       <a href="#tech">تقنيات الـ Prompt</a>
@@ -323,6 +412,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <a href="#library">كورسات مجانية</a>
       <a href="#quiz">اختبر نفسك</a>
     </nav>
+    <a class="ring" id="ring" href="#mods-sec" aria-label="تقدّمك في الكورس"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" stroke="var(--con)"/><circle id="ringC" cx="20" cy="20" r="16" stroke="#1d8a3a" stroke-linecap="round" stroke-dasharray="0 101"/></svg><span id="ringT"></span></a>
   </div>
   <div class="prog" id="prog"></div>
 </header>
@@ -332,12 +422,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section class="band hero">
   <div class="wrap">
     <div>
-      <p class="mute" style="margin-bottom:10px">كورس داخلي للفريق · ١٢ درس قصير · حوالي ٩٠ دقيقة</p>
+      <p class="mute" style="margin-bottom:10px">كورس داخلي للفريق · ١٤ درس تفاعلي · حوالي ٩٠ دقيقة</p>
       <h1>خلّي الذكاء الاصطناعي <mark>يشتغل معاك</mark>، مش بس يرد عليك</h1>
-      <p class="lead">دليل عملي يشرح إزاي تستخدم AI Agents في شغلك اليومي، وإمتى تختار Claude أو ChatGPT أو Muse، وإزاي تكتب طلب واضح يطلع نتيجة صح من أول مرة.</p>
+      <p class="lead">كل درس قصير، وفيه خطوات تجربها بإيدك على Claude وChatGPT وMuse وأنت بتتعلم. علّم على كل خطوة تخلصها، والموقع هيفتكر وصلت لحد فين.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
         <a class="btn pri" href="#agent">ابدأ الكورس</a>
         <a class="btn" href="#pick">عايز أعرف أستخدم إيه</a>
+        <a class="btn" id="cont" href="#agent" hidden>كمّل من حيث وقفت</a>
       </div>
       <div class="stats">
         <div><b>٣</b><span>أدوات بنقارن بينها</span></div>
@@ -373,7 +464,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section class="band gray">
+<section class="band gray" id="mods-sec">
   <div class="wrap">
     <h2>خريطة الكورس</h2>
     <p class="lead">كل درس قصير وفيه حاجة تجربها بإيدك. ممكن تمشي بالترتيب أو تروح للجزء اللي محتاجه.</p>
@@ -384,7 +475,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section class="band" id="agent">
   <div class="wrap">
     <h2>الـ Agent بينفّذ، الـ Chatbot بيجاوب</h2>
-    <p class="lead">الـ Chatbot العادي بيرد على سؤالك برسالة وخلاص. الـ AI Agent بياخد هدف، يقسّمه لخطوات، يستخدم أدوات (ملفات، بحث، إيميل، Excel)، ويراجع شغله لحد ما يوصل للنتيجة. شوف نفس الطلب في الحالتين:</p>
+    <p class="lead">الـ Chatbot بيرد برسالة وخلاص. الـ Agent بياخد هدف، ويقسّمه خطوات، ويستخدم أدوات زي الملفات والإيميل وExcel لحد ما يخلّص. شوف نفس الطلب في الحالتين:</p>
     <div style="margin-top:20px"><button class="btn pri" id="play">شغّل المقارنة</button></div>
     <div class="two">
       <div class="pane">
@@ -433,7 +524,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section class="band" id="tools">
   <div class="wrap">
     <h2>تلات أدوات، لكل واحدة نقطة قوة</h2>
-    <p class="lead">مفيش أداة «الأحسن في كل حاجة». الفكرة إنك تعرف كل واحدة بتلمع في إيه، وتختار حسب المهمة.</p>
+    <p class="lead">كل أداة شاطرة في حاجة. اعرف نقطة قوة كل واحدة، واختار حسب المهمة.</p>
     <div class="tools" id="toolCards"></div>
     <p class="note">التقييمات دي تقدير عملي لاستخدامات المكتب اليومية، مش نتيجة اختبار رسمي. الأدوات بتتحدث كل شهر تقريباً، فراجع المميزات المتاحة في الخطة اللي الشركة مشتركة فيها.</p>
   </div>
@@ -443,19 +534,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap">
     <div class="muse-top">
       <div>
-        <p style="color:#c8d4f5;margin-bottom:8px">درس خاص · Meta AI</p>
-        <h2>Muse: الذكاء الاصطناعي اللي جوه WhatsApp وInstagram</h2>
-        <p style="font-size:18px;color:#dbe4ff">Muse Spark هو أول نموذج في عائلة Muse من Meta Superintelligence Labs، ونزل في أبريل ٢٠٢٦. هو العقل اللي بيشغّل Meta AI دلوقتي. بيفهم النص والصور والصوت، وبيقدر يستخدم أدوات وينفّذ مهام.</p>
-        <div class="where"><span>تطبيق Meta AI</span><span>meta.ai</span><span>WhatsApp</span><span>Instagram</span><span>Facebook</span><span>Messenger</span><span>Threads</span></div>
+        <h2>Muse: الـ Agent الشخصي من Meta</h2>
+        <p style="font-size:18px;color:#dbe4ff">Muse هو AI Agent شخصي أطلقته Meta في سبتمبر ٢٠٢٦. مش بس بيرد عليك: بيخطط لأهدافك، وبينفّذ مهام بالنيابة عنك، زي إنه يحجز أو يشتري، بعد ما توافق.</p>
+        <div class="where"><span>muse.ai</span><span>تطبيق Muse على iOS وAndroid</span><span>WhatsApp</span></div>
       </div>
       <div class="mmodes" style="grid-template-columns:1fr">
-        <div><b>Instant</b>رد سريع للأسئلة والرسايل اليومية.</div>
-        <div><b>Thinking</b>بياخد وقت يفكر، للمسائل والتحليل والمقارنات.</div>
-        <div><b>Contemplating</b>بيشغّل أكتر من Agent مع بعض للمهام المعقدة جداً. بينزل تدريجياً، وممكن ميكونش ظاهر عندك لسه.</div>
+        <div><b>مين يقدر يستخدمه</b>بدأ في أمريكا وبعدها وصل أوروبا، ولازم سنّك يكون ١٨ سنة أو أكتر. لو مش ظاهر عندك، يبقى لسه منزلش في بلدك.</div>
+        <div><b>الخطط</b>فيه خطة مجانية، وخطط مدفوعة لو هتستخدمه كتير. حسب تقارير الإطلاق: Power بـ ٢٠ دولار في الشهر، وMaximum بـ ١٠٠ دولار.</div>
+        <div><b>التطبيق ولا WhatsApp؟</b>نسخة WhatsApp أسرع للحاجات الصغيرة، بس المهام المتقدمة موجودة في التطبيق والموقع بس.</div>
       </div>
     </div>
 
-    <div class="mguide">
+<div class="mguide">
       <div>
         <h3 style="font-size:24px">استخدمه خطوة بخطوة من الموبايل</h3>
         <div class="msteps" id="msteps" role="tablist" aria-label="خطوات استخدام Muse"></div>
@@ -469,14 +559,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="mtips">
       <div><b>في الشغل استخدمه في</b>رد سريع على عميل، ترجمة رسالة، فكرة بوست، أو سؤال عن صورة وأنت برّه المكتب.</div>
       <div><b>متستخدمهوش في</b>ملفات الشركة وتقاريرها الداخلية. دي مكانها الأداة المعتمدة من الشركة.</div>
-      <div><b>خلّي بالك في الجروبات</b>لما تكتب @Meta AI في جروب، الرسالة اللي فيها الإشارة بتروح لـ Meta. متذكرش فيها بيانات حد.</div>
-      <div><b>المميزات بتختلف حسب البلد</b>زي وضع Shopping اللي متاح في أمريكا بس، والمهام اللي بتنزل في أسواق محددة الأول.</div>
+      <div><b>راجع قبل أي دفع أو حجز</b>Muse يقدر يحجز ويشتري بالنيابة عنك. متوافقش على أي عملية فيها فلوس من غير ما تراجع التفاصيل بنفسك.</div>
+      <div><b>بياناتك على WhatsApp</b>Meta بتقول إن Muse مبيقراش محادثاتك التانية ولا جهات الاتصال، إلا لو أنت شاركتها بنفسك. برضه متبعتلوش بيانات شغل حساسة.</div>
     </div>
     <div class="mlinks">
-      <a class="btn" href="https://www.meta.ai" target="_blank" rel="noopener">افتح meta.ai</a>
-      <a class="btn" href="https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/" target="_blank" rel="noopener">إعلان Meta الرسمي</a>
-      <a class="btn" href="https://developers.meta.com/resources/videos/multimodal-intelligence-of-muse-spark" target="_blank" rel="noopener">فيديو Meta عن Muse Spark</a>
+      <a class="btn" href="https://muse.ai/" target="_blank" rel="noopener">افتح Muse</a>
     </div>
+  </div>
+</section>
+
+<section class="band" id="lark">
+  <div class="wrap">
+    <h2>Dola: الـ AI Agent اللي جوه Lark</h2>
+    <p class="lead">Dola هو مساعد الذكاء الاصطناعي من ByteDance. جوه Lark بيشتغل كـ Agent يقدر يقرا ويكتب في المستندات والشيتات والعروض والمحادثات اللي عندك صلاحية عليها.</p>
+    <div class="lk-facts">
+      <div><b>بيفهم شغلكم</b>متوصل بـ Lark، فبيستخدم سياق الشركة: المحادثات والمستندات والملفات.</div>
+      <div><b>في حدود صلاحياتك</b>مبيشوفش غير المحتوى اللي أنت أصلاً مسموحلك تفتحه.</div>
+      <div><b>Skills وConnectors</b>الـ Skills بتحدد طريقة تنفيذ المهمة، والـ Connectors بتوصّله بأنظمة تانية برّه Lark.</div>
+      <div><b>قبل ما تبدأ</b>محتاج Lark إصدار 8.7 أو أحدث. وتسعيره حسب الاستخدام، فممكن يكون محتاج تفعيل من مسؤول Lark في الشركة.</div>
+    </div>
+    <div class="lk-apps" id="lkApps" role="tablist" aria-label="تطبيقات Lark"></div>
+    <div class="lk-view">
+      <div class="win" id="lkWin" aria-hidden="true"></div>
+      <div class="lk-steps" id="lkSteps" aria-live="polite"></div>
+    </div>
+    <p class="note">أسماء الأزرار والقوائم ممكن تختلف حسب إصدار Lark ولغة الواجهة عندكم. الرسومات هنا توضيحية مش صور من البرنامج.</p>
   </div>
 </section>
 
@@ -494,7 +601,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section class="band" id="prompt">
   <div class="wrap">
     <h2>الـ Prompt الكويس فيه ٥ عناصر</h2>
-    <p class="lead">أغلب النتائج الضعيفة سببها طلب ناقص، مش أداة ضعيفة. املا الخانات وشوف الـ Prompt بيتبني قدامك.</p>
+    <p class="lead">النتيجة الضعيفة سببها غالباً طلب ناقص. املا الخانات الخمسة، وشوف الطلب بيتبني قدامك.</p>
     <div class="pb">
       <div>
         <div class="presets" id="presets"></div>
@@ -545,7 +652,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <ul class="mute" style="padding-inline-start:20px;font-size:16px">
           <li><b style="color:#fff">Claude</b>: وضع Research، Projects، والتكامل مع Google Drive وGmail، وClaude Code للبرمجة.</li>
           <li><b style="color:#fff">ChatGPT</b>: Agent mode اللي بيتصفح وينفّذ مهام، وDeep Research، وCustom GPTs.</li>
-          <li><b style="color:#fff">Muse / Meta AI</b>: مساعد جوه WhatsApp وInstagram وMessenger للمهام السريعة.</li>
+          <li><b style="color:#fff">Muse</b>: Agent شخصي من Meta بيخطط وينفّذ مهام، من muse.ai أو التطبيق أو WhatsApp.</li>
         </ul>
       </div>
       <div>
@@ -624,7 +731,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap">
     <h2 style="text-align:center">اختبر نفسك</h2>
     <p class="lead" style="text-align:center;margin-inline:auto">٨ أسئلة سريعة تتأكد بيها إنك فاهم الأساسيات.</p>
-    <div class="quiz"><div class="q" id="q"></div></div>
+    <div class="quiz"><div class="q" id="q"></div><div id="cert"></div></div>
   </div>
 </section>
 
@@ -682,8 +789,8 @@ if(reduce){runner.setAttribute('cx',C[0]);runner.setAttribute('cy',C[1]-R);setSt
 else requestAnimationFrame(frame);
 
 /* modules */
-const MODS=[['agent','الفرق بين Chatbot وAgent','٥ دقائق'],['fluency','مهارات الـ 4D','٧ دقائق'],['tools','Claude وChatGPT وMuse','٨ دقائق'],['muse','شرح Muse خطوة بخطوة','١٠ دقائق'],['pick','تختار الأداة إزاي','٥ دقائق'],['prompt','كتابة Prompt قوي','٨ دقائق'],['tech','٨ تقنيات للـ Prompt','١٢ دقيقة'],['teams','أمثلة لكل قسم','٧ دقائق'],['workflow','الشغل مع Agent','٥ دقائق'],['rules','قواعد الأمان','٤ دقائق'],['glossary','قاموس المصطلحات','٨ دقائق'],['library','كورسات مجانية','٥ دقائق'],['quiz','اختبر نفسك','٤ دقائق']];
-$('#mods').innerHTML=MODS.map((m,i)=>`<a href="#${m[0]}"><small>الدرس ${ar(i+1)}</small><b>${m[1]}</b><em>${m[2]}</em></a>`).join('');
+const MODS=[['agent','الفرق بين Chatbot وAgent','٥ دقائق'],['fluency','مهارات الـ 4D','٧ دقائق'],['tools','Claude وChatGPT وMuse','٨ دقائق'],['muse','شرح Muse خطوة بخطوة','١٠ دقائق'],['lark','Dola في Lark','١٢ دقيقة'],['pick','تختار الأداة إزاي','٥ دقائق'],['prompt','كتابة Prompt قوي','٨ دقائق'],['tech','٨ تقنيات للـ Prompt','١٢ دقيقة'],['teams','أمثلة لكل قسم','٧ دقائق'],['workflow','الشغل مع Agent','٥ دقائق'],['rules','قواعد الأمان','٤ دقائق'],['glossary','قاموس المصطلحات','٨ دقائق'],['library','كورسات مجانية','٥ دقائق'],['quiz','اختبر نفسك','٤ دقائق']];
+
 
 /* parts */
 const PARTS=[
@@ -693,6 +800,134 @@ const PARTS=[
  ['الذاكرة (Memory)','اللي بيفتكره عنك وعن المشروع: ملفات الـ Project، التفضيلات، المحادثات اللي فاتت.','<rect x="7" y="12" width="30" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M13 12V7M22 12V7M31 12V7M13 37v-5M22 37v-5M31 37v-5" stroke="currentColor" stroke-width="3"/>']
 ];
 $('#parts').innerHTML=PARTS.map(p=>`<div class="part"><svg viewBox="0 0 44 44">${p[2]}</svg><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+
+/* ===== interactive lessons engine ===== */
+const L={
+ agent:{t:'الـ Chatbot بيرد عليك، والـ Agent بيخلّص الشغل بنفسه على خطوات وأنت بتراجع.',s:[
+  {x:'دوس «شغّل المقارنة» فوق، وشوف الفرق بين الاتنين.'},
+  {x:'افتح Claude أو ChatGPT وابعت الطلب ده، ولاحظ إزاي بيقسّم الشغل خطوات.',p:'عايز أنظّم أسبوعي في الشغل. قبل ما تجاوب، اكتب خطتك في خطوات، وبعدين اسألني عن أي معلومة ناقصة، وفي الآخر اعملي جدول للأسبوع.',a:[['افتح Claude','https://claude.ai'],['افتح ChatGPT','https://chatgpt.com']]},
+  {x:'اكتب مهمة واحدة من شغلك ممكن Agent يعملها بدالك.',n:'مثلاً: تجميع أرقام المبيعات كل أحد في تقرير'}]},
+ fluency:{t:'قبل أي استخدام اسأل: أدّيله إيه؟ أوصف إزاي؟ النتيجة صح؟ وأنا مسؤول عن إيه؟',s:[
+  {x:'التمرين: كل موقف ده بيمثّل أنهي مهارة؟',g:'flu'},
+  {x:'اختار مهمة من شغلك، وجاوب على سؤال «اسأل نفسك» في الكروت الأربعة.',n:'المهمة والإجابات باختصار'}]},
+ tools:{t:'Claude للنصوص والملفات الطويلة، وChatGPT للصور والصوت والأدوات، وMuse للحاجات السريعة من الموبايل.',s:[
+  {x:'ابعت نفس السؤال ده للتلات أدوات.',p:'اكتبلي ٣ أفكار لتحسين اجتماعات الفريق الأسبوعية، كل فكرة في سطرين.',a:[['Claude','https://claude.ai'],['ChatGPT','https://chatgpt.com'],['Muse','https://muse.ai/']]},
+  {x:'قارن الردود: أنهي واحد أوضح؟ وأنهي واحد أنسب لشغلك؟',n:'أنهي أداة عجبتك أكتر وليه؟'}]},
+ muse:{t:'Muse هو Agent شخصي من Meta: اديله هدف، وهو يخطط وينفّذ، وأنت توافق قبل أي خطوة مهمة.',s:[
+  {x:'افتح Muse من الموقع أو التطبيق، وسجّل دخول.',a:[['افتح Muse','https://muse.ai/']]},
+  {x:'اديله مهمة فيها مقارنة وقرار.',p:'قارن بين عرضين: الأول ٤٥ ألف بضمان سنة وصيانة ٣ آلاف في السنة، والتاني ٥٢ ألف بضمان ٣ سنين شامل الصيانة. أنهي أوفر على ٣ سنين؟ اعرض الحسبة خطوة بخطوة.'},
+  {x:'نزّل الفاتورة الوهمية، وابعتها لـ Muse، واطلب منه يراجع الحسابات.',a:[['نزّل الفاتورة','media/muse/sample-invoice.png']],p:'دي فاتورة تجريبية. طلّعلي الأصناف في جدول، واتأكد إن حساب الضريبة والإجمالي صح.'},
+  {x:'اطلب منه خطة لهدف في شغلك، ولاحظ هل بيسألك قبل ما ينفّذ.',n:'الهدف اللي جربته'}]},
+ lark:{t:'Dola بيشتغل جوه Lark على ملفاتك ومحادثاتك اللي عندك صلاحية عليها: شيتات، عروض، مستندات، وجروبات.',s:[
+  {x:'اتأكد إن Lark عندك إصدار 8.7 أو أحدث، وإن Dola ظاهر عندك. لو مش ظاهر، اسأل مسؤول Lark في الشركة.'},
+  {x:'اعمل نسخة من شيت عندك، واطلب من Dola يضيف عمود محسوب ويكتب ملاحظات (انسخ Prompt تبويب Sheets فوق).'},
+  {x:'اعمل نسخة من عرض PPT، واطلب من Dola يختصر الشرايح ويضيف ملاحظات المتحدث (Prompt تبويب Slides).'},
+  {x:'اطلب ملخص لجروب فيه رسايل كتير فاتتك.',n:'أكتر حاجة وفّرت وقتك'}]},
+ pick:{t:'مفيش أداة واحدة لكل حاجة. اختار حسب نوع المهمة.',s:[
+  {x:'دوس على نوع المهمة اللي شبه شغلك أكتر في القائمة فوق.'},
+  {x:'انسخ الـ Prompt، وغيّر الكلام اللي بين الأقواس، وجرّبه في الأداة المقترحة.'},
+  {x:'جرّب نفس الـ Prompt في الأداة البديلة، وقارن.',n:'الفرق اللي لاحظته'}]},
+ prompt:{t:'الطلب الكويس = مين بيتكلم + الخلفية + المطلوب + شكل النتيجة + الممنوعات.',s:[
+  {x:'دوس على مثال من الأمثلة الجاهزة، وشوف الـ Prompt بيتبني.'},
+  {x:'امسح الخانات، واكتب طلب من شغلك أنت لحد ما المؤشر يقول «ممتاز».'},
+  {x:'انسخ الـ Prompt بتاعك وجرّبه في أي أداة. لو النتيجة محتاجة تعديل، اطلب التعديل في نفس المحادثة.'}]},
+ tech:{t:'٨ حيل بسيطة بتفرق جداً: وضوح، دور، فصل البيانات، شكل، تفكير، أمثلة، صدق، تقسيم.',s:[
+  {x:'افتح تقنية «اديله أمثلة»، وانسخ النسخة المحسّنة وجرّبها.'},
+  {x:'افتح تقنية «قلّل الهلوسة»، وجرّبها على أي ملف PDF عندك مفيهوش بيانات سرية.'},
+  {x:'أنهي تقنية هتستخدمها أكتر في شغلك؟',n:'التقنية وليه'}]},
+ teams:{t:'متبدأش من الصفر: خد Prompt جاهز لقسمك وعدّل عليه.',s:[
+  {x:'اختار قسمك من الأزرار فوق.'},
+  {x:'انسخ Prompt واحد، وغيّر الأقواس بمعلوماتك، وجرّبه.'},
+  {x:'لو النتيجة عجبتك، احفظ الـ Prompt في ملف مشترك للفريق.',n:'الـ Prompt بعد التعديل'}]},
+ workflow:{t:'عامل الـ Agent زي موظف جديد: هدف واضح، صلاحيات قليلة، ومراجعة قبل أي حاجة تطلع برّه.',s:[
+  {x:'اختار مهمة بتتكرر كل أسبوع في شغلك.',n:'المهمة'},
+  {x:'ابعت الطلب ده للأداة، واطلب الخطة الأول قبل التنفيذ.',p:'عايز أعمل [المهمة] كل أسبوع. قبل ما تنفّذ أي حاجة: اكتب خطتك في خطوات، وقولي محتاج مني إيه، وإيه الحاجات اللي هتسألني عليها قبل ما تعملها.',a:[['Claude','https://claude.ai'],['ChatGPT','https://chatgpt.com']]},
+  {x:'راجع الخطة، وصحّح خطوة واحدة على الأقل قبل ما تقوله «نفّذ».'}]},
+ rules:{t:'العام أخضر، والداخلي أصفر بعد حذف الحساس، والسري أحمر ميتحطش أبداً.',s:[
+  {x:'التمرين: صنّف كل نوع من البيانات دي.',g:'rules'},
+  {x:'اقرا سياسة الشركة لاستخدام الذكاء الاصطناعي، أو اسأل مديرك عنها.'}]},
+ glossary:{t:'مش لازم تحفظ كل حاجة. اعرف بس المصطلحات اللي هتقابلها كتير.',s:[
+  {x:'دوّر في القاموس على ٣ مصطلحات سمعت عنها قبل كده.'},
+  {x:'البطاقات: اعرف ٥ مصطلحات صح.',g:'cards'}]},
+ library:{t:'الكورسات دي مجانية. اختار مسار واحد وابدأ بكورس واحد بس.',s:[
+  {x:'اختار مسارك تحت: موظف ولا مطوّر.'},
+  {x:'افتح أول كورس في المسار وسجّل فيه.'},
+  {x:'حط ساعة ثابتة في الأسبوع في الكالندر بتاعك للتعلم.',n:'اليوم والساعة'}]},
+ quiz:{t:'٨ أسئلة تتأكد بيها إنك فاهم. لو غلطت، اقرا الشرح وكمّل.',s:[
+  {x:'جاوب على أسئلة الاختبار كلها.',g:'quiz'}]}
+};
+const LS='aiCourseV2';
+let P={done:{},st:{},n:{}};
+try{const o=JSON.parse(localStorage.getItem(LS));if(o&&o.done)P=Object.assign(P,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
+const ids=MODS.map(m=>m[0]);
+const renderMods=()=>{
+ const nx=ids.find(i=>!P.done[i]);
+ $('#mods').innerHTML=MODS.map((m,i)=>`<a href="#${m[0]}" class="${P.done[m[0]]?'d':''}${m[0]===nx?' nx':''}"><small>الدرس ${ar(i+1)}${m[0]===nx?' · ابدأ هنا':''}</small><b>${m[1]}</b><em>${m[2]}</em></a>`).join('');
+ const d=ids.filter(i=>P.done[i]).length;
+ $('#ringC').setAttribute('stroke-dasharray',`${d/ids.length*100.5} 101`);
+ $('#ringT').textContent=`${ar(d)} من ${ar(ids.length)}`;
+ const c=$('#cont');if(d&&nx){c.hidden=false;c.href='#'+nx}else c.hidden=true;
+};
+const GAMES={
+ flu:{o:['Delegation','Description','Discernment','Diligence'],it:[
+  ['قررت إن Claude يلخّص التقرير، وأنت تكتب التوصيات بنفسك.',0],
+  ['كتبت للأداة مين الجمهور وشكل النتيجة والطول المطلوب.',1],
+  ['لاحظت إن الأداة كتبت تاريخ غلط فصححته.',2],
+  ['قلت لمديرك إنك استخدمت AI في كتابة المسودة.',3]]},
+ rules:{o:['أخضر','أصفر','أحمر'],it:[
+  ['مسودة بوست عن منتج منشور على الموقع',0],
+  ['أرقام مبيعات القسم بعد حذف أسماء العملاء',1],
+  ['كشف مرتبات الموظفين',2],
+  ['سؤال عن معادلة Excel',0],
+  ['عقد مع مورّد عليه اتفاقية سرية',2],
+  ['تقرير داخلي عن خطة الربع الجاي، من غير أرقام حساسة',1]]}
+};
+const gameHTML=(k,id)=>{
+ if(k==='cards')return `<div class="game" data-g="cards" data-l="${id}"><div class="flash"><b id="fT"></b><p id="fM" hidden></p></div><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><button class="y" data-fa="show">اعرض المعنى</button><button data-fa="ok">عرفته</button><button data-fa="no">لسه</button><span class="mute" id="fC" style="align-self:center;font-size:14px"></span></div></div>`;
+ if(k==='quiz')return `<div class="mute" style="font-size:14px;margin-top:6px">الخطوة دي بتتعلّم لوحدها لما تخلص الاختبار.</div>`;
+ const G=GAMES[k],sv=(P.st[id]||[])[L[id].s.findIndex(x=>x.g===k)];
+ return `<div class="game" data-g="${k}" data-l="${id}">${G.it.map((it,i)=>`<div class="gi" data-i="${i}" data-ok="${sv?1:''}"><p>${it[0]}</p><div class="go">${G.o.map((o,j)=>`<button data-j="${j}" class="${sv&&j===it[1]?'r':''}">${o}</button>`).join('')}</div><div class="fb">${sv?'صح ✓':''}</div></div>`).join('')}</div>`;
+};
+const renderPrac=id=>{
+ const box=document.getElementById('pr-'+id),Ld=L[id],st=P.st[id]||(P.st[id]=[]);
+ const n=Ld.s.filter((_,i)=>st[i]).length,all=n===Ld.s.length;
+ box.innerHTML=`<div class="ph"><h3>جرّب بنفسك</h3><span class="cnt">${ar(n)} من ${ar(Ld.s.length)} خطوات</span></div><div class="pbar"><i style="width:${n/Ld.s.length*100}%"></i></div>`+
+ Ld.s.map((x,i)=>`<div class="stp"><button class="chk" aria-pressed="${!!st[i]}" data-l="${id}" data-s="${i}" aria-label="علّم الخطوة ${ar(i+1)} إنها خلصت">${st[i]?'✓':ar(i+1)}</button><div class="tx">${x.x}${x.p?`<div class="copybox lt" id="pp-${id}-${i}" style="margin-top:10px"><button class="copy" data-copy="pp-${id}-${i}">نسخ</button><span>${esc(x.p)}</span></div>`:''}${x.a?`<div class="acts">${x.a.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join('')}</div>`:''}${x.n?`<textarea data-nt="${id}-${i}" placeholder="${x.n}" aria-label="${x.n}">${esc(P.n[id+'-'+i]||'')}</textarea><small>بيتحفظ على جهازك بس.</small>`:''}${x.g?gameHTML(x.g,id):''}</div></div>`).join('')+
+ `<div class="pdone"><button class="btn pri" data-fin="${id}" ${all?'':'disabled'}>${P.done[id]?'الدرس خلص ✓ · روح للي بعده':'خلّصت الدرس'}</button><span class="msg">${all?'برافو! كل الخطوات خلصت.':'علّم على الخطوات اللي عملتها، وبعدين دوس «خلّصت الدرس».'}</span></div>`;
+ if(id==='glossary')nextCard();
+};
+const lhead=id=>{
+ const i=ids.indexOf(id),sec=document.getElementById(id),h=sec.querySelector('h2');
+ let el=sec.querySelector('.lh');
+ if(!el){el=document.createElement('div');el.className='lh';h.before(el);const t=document.createElement('p');t.className='tldr';t.innerHTML=`<b>باختصار</b><span>${L[id].t}</span>`;h.after(t);
+  const pr=document.createElement('div');pr.className='prac';pr.id='pr-'+id;sec.querySelector('.wrap').appendChild(pr)}
+ el.innerHTML=`<span class="no">الدرس ${ar(i+1)} من ${ar(ids.length)}</span><span class="tm">${MODS[i][2]}</span>${P.done[id]?'<span class="ok">✓ خلص</span>':''}`;
+};
+const markStep=(id,i,v)=>{(P.st[id]||(P.st[id]=[]))[i]=v;save();renderPrac(id)};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.chk');if(c){markStep(c.dataset.l,+c.dataset.s,c.getAttribute('aria-pressed')!=='true');return}
+ const f=e.target.closest('[data-fin]');if(f){const id=f.dataset.fin;
+  if(P.done[id]){const nx=ids[ids.indexOf(id)+1];if(nx)document.getElementById(nx).scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+  P.done[id]=true;save();lhead(id);renderPrac(id);renderMods();const b=document.getElementById('pr-'+id);b.classList.add('done-burst');
+  toast.textContent='الدرس اتسجّل إنه خلص 🎉';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);if(id==='quiz')renderCert();return}
+ const g=e.target.closest('.gi .go button');if(g){const gi=g.closest('.gi'),gm=gi.closest('.game'),G=GAMES[gm.dataset.g],it=G.it[+gi.dataset.i],ok=+g.dataset.j===it[1];
+  gi.querySelectorAll('button').forEach(b=>b.classList.remove('r','w'));g.classList.add(ok?'r':'w');gi.dataset.ok=ok?'1':'';
+  gi.querySelector('.fb').textContent=ok?'صح ✓':'فكّر تاني';
+  if([...gm.querySelectorAll('.gi')].every(x=>x.dataset.ok)){const id=gm.dataset.l,si=L[id].s.findIndex(x=>x.g===gm.dataset.g);if(!(P.st[id]||[])[si])setTimeout(()=>markStep(id,si,true),600)}return}
+ const fa=e.target.closest('[data-fa]');if(fa){const a=fa.dataset.fa;if(a==='show'){$('#fM').hidden=false;return}
+  if(a==='ok'){P.cards=(P.cards||0)+1;save()}nextCard();
+  if((P.cards||0)>=5){const si=L.glossary.s.findIndex(x=>x.g==='cards');if(!(P.st.glossary||[])[si])markStep('glossary',si,true)}}
+});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-nt]');if(t){P.n[t.dataset.nt]=t.value;save()}});
+let ci=-1;
+function nextCard(){const T=$('#fT');if(!T)return;ci=(ci+1+Math.floor(Math.random()*3))%GL.length;T.textContent=GL[ci][0];const M=$('#fM');M.textContent=GL[ci][1]+': '+GL[ci][2];M.hidden=true;$('#fC').textContent=`عرفت ${ar(Math.min(P.cards||0,5))} من ٥`}
+function renderCert(){
+ const box=$('#cert');if(!box)return;const d=ids.filter(i=>P.done[i]).length;
+ if(d<ids.length){box.innerHTML=`<p class="mute" style="text-align:center">خلّص كل الدروس (${ar(d)} من ${ar(ids.length)}) علشان تاخد شهادة الإتمام.</p>`;return}
+ box.innerHTML=`<div class="cert"><p class="mute" style="margin:0 auto">أكاديمية AI · كورس داخلي للفريق</p><h3>شهادة إتمام</h3><p style="margin:0 auto 14px" id="cN">${esc(P.name||'اكتب اسمك تحت')}</p><p style="margin:0 auto 16px">خلّص ${ar(ids.length)} درس عن الـ AI Agents وClaude وChatGPT وMuse</p><label for="cIn" class="mute" style="display:block;font-size:14px">اسمك على الشهادة (بيتحفظ على جهازك بس)</label><input id="cIn" value="${esc(P.name||'')}"></div>`;
+ $('#cIn').addEventListener('input',e=>{P.name=e.target.value;save();$('#cN').textContent=P.name||'اكتب اسمك تحت'});
+}
 
 /* 4D */
 const D4=[['Delegation','التفويض','تقرر إيه اللي تعمله أنت، وإيه اللي تديه للـ AI، وأنهي أداة تناسب المهمة.','هل المهمة دي محتاجة حكمي الشخصي، ولا الـ AI يقدر يعملها أسرع وأنا أراجع؟'],['Description','الوصف','توصف المطلوب بوضوح: النتيجة اللي عايزها، وطريقة الشغل، وأسلوب الأداة معاك.','لو اديت الطلب ده لزميل جديد، هيفهم المطلوب من غير ما يسألني؟'],['Discernment','التمييز','تقيّم النتيجة بعين ناقدة: صح ولا غلط؟ ناقصة؟ فيها معلومة مخترعة؟','هل أقدر أدافع عن كل رقم وجملة في النتيجة دي قدام مديري؟'],['Diligence','المسؤولية','تستخدمه بأمانة: تحمي البيانات، وتوضح إنك استعنت بـ AI، وتتحمل مسؤولية النتيجة.','هل في حاجة هنا سرية؟ وهل لازم أقول إني استخدمت AI؟']];
@@ -770,27 +1005,59 @@ renderLib();
 
 /* muse guide: each step plays media/muse/N.mp4 if it exists, else shows an illustration */
 const MS=[
- ['افتح Meta AI','من تطبيق Meta AI، أو من WhatsApp: دوس على الدائرة الملونة فوق قايمة المحادثات.',`<div class="b a">أهلاً! أقدر أساعدك في إيه النهارده؟</div><div class="b u">عايز أكتب رسالة شكر لعميل</div><div class="b a">أكيد. قولي اسمه وعلى إيه بالظبط بتشكره؟</div>`],
- ['اختار الوضع','Instant للرد السريع، وThinking لما السؤال محتاج تفكير ومقارنة.',`<div class="b u">قارن بين عرضين سعر: الأول ٤٥ ألف بضمان سنة، والتاني ٥٢ ألف بضمان ٣ سنين</div><div class="b a">بفكّر… لو حسبنا تكلفة الضمان على ٣ سنين، العرض التاني أوفر بحوالي…</div>`,'Thinking'],
- ['اسأل بالصورة','صوّر فاتورة أو منتج أو لافتة، وابعتها واسأله عنها.',`<div class="img">صورة فاتورة</div><div class="b u">طلّعلي الإجمالي والضريبة</div><div class="b a">الإجمالي قبل الضريبة ٣٢٠٠، والضريبة ١٤٪ = ٤٤٨، والإجمالي ٣٦٤٨.</div>`],
- ['كلّمه بالصوت','دوس على أيقونة الصوت واتكلم عادي. تقدر تقاطعه أو تغيّر اللغة في نص الكلام.',`<div class="wave">${'<s style="height:40px"></s><s style="height:70px;animation-delay:.1s"></s><s style="height:50px;animation-delay:.2s"></s><s style="height:80px;animation-delay:.3s"></s><s style="height:45px;animation-delay:.4s"></s>'}</div><div class="b a" style="align-self:center">سامعك… كمّل</div>`],
- ['استخدمه في جروب','في أي جروب WhatsApp اكتب @Meta AI وبعدها طلبك، والرد بيظهر للجروب كله.',`<div class="b a">أحمد: محتاجين نحدد ميعاد الاجتماع</div><div class="b u">@Meta AI اقترح ٣ مواعيد الأسبوع الجاي بعد الضهر</div><div class="b a">ممكن: الاتنين ٢، الأربع ٣، أو الخميس ١…</div>`],
- ['خلّيه ينفّذ مهمة','في التحديثات الأخيرة بقى يقدر يخطط وينفّذ مهمة من الأول للآخر. متاح في أسواق محددة الأول.',`<div class="b u">فكّرني كل يوم أحد الصبح أبعت تقرير المبيعات</div><div class="b a">تمام. هفكّرك كل أحد الساعة ٩ الصبح. تحب أجهّزلك قالب للتقرير كمان؟</div>`]
+ ['افتح Muse','من muse.ai، أو تطبيق Muse، أو من أيقونة Muse في WhatsApp.',`<div class="b a">أهلاً! إيه الهدف اللي عايز نشتغل عليه النهارده؟</div><div class="b u">عايز أكتب رسالة شكر لعميل</div><div class="b a">أكيد. قولي اسمه وعلى إيه بالظبط بتشكره؟</div>`],
+ ['اديله مهمة كاملة','اكتب الهدف والمعلومات مرة واحدة، وهو يرتّب الخطوات بنفسه.',`<div class="b u">قارن بين عرضين سعر: الأول ٤٥ ألف بضمان سنة، والتاني ٥٢ ألف بضمان ٣ سنين</div><div class="b a">هحسب تكلفة كل عرض على ٣ سنين، وبعدين أقارن… العرض التاني أوفر بحوالي…</div>`],
+ ['اسأل بالصورة','صوّر فاتورة أو منتج، وابعتها واسأله عنها.',`<div class="img">صورة فاتورة</div><div class="b u">طلّعلي الإجمالي والضريبة</div><div class="b a">الإجمالي قبل الضريبة ٣٢٠٠، والضريبة ١٤٪ = ٤٤٨، والإجمالي ٣٦٤٨.</div>`],
+ ['خلّيه يخطط لهدف','قوله الهدف والموعد، وهو يقسّمه لخطوات ومواعيد.',`<div class="b u">عايز أجهّز لاجتماع الفريق الأسبوعي كل حد</div><div class="b a">خطة مقترحة:<br>١. أجندة ثابتة ٣٠ دقيقة<br>٢. قالب للمحضر<br>٣. تذكير يوم السبت بالنقط</div>`],
+ ['من WhatsApp','افتح محادثة Muse في WhatsApp للحاجات السريعة وأنت برّه المكتب.',`<div class="b u">ترجم الرد ده للإنجليزي بنبرة مهنية: «هنبعت العرض بكرة الصبح»</div><div class="b a">We will send you the proposal tomorrow morning.</div>`],
+ ['وافق قبل التنفيذ','لما Muse يقترح يحجز أو يشتري، راجع التفاصيل الأول وبعدين وافق.',`<div class="b u">احجزلي قاعة اجتماعات لـ ١٠ أفراد يوم الخميس</div><div class="b a">لقيت ٣ اختيارات. قبل ما أحجز: الاختيار الأول ١٥٠٠ جنيه. أكمّل؟</div><div class="b u">استنى، وريني التاني</div>`]
 ];
 let curM=0;
 const renderMuse=()=>{
  $('#msteps').innerHTML=MS.map((m,i)=>`<button class="ms" role="tab" id="mst${i}" aria-selected="${i===curM}" data-i="${i}"><i>${ar(i+1)}</i><div><b>${m[0]}</b><span>${m[1]}</span></div></button>`).join('');
  const m=MS[curM];
- $('#mscr').innerHTML=`<div class="ill"><div class="bar"><i></i>Meta AI${m[3]?`<em>${m[3]}</em>`:''}</div><div class="body">${m[2]}</div><div class="in"><span>اسأل Meta AI…</span><span aria-hidden="true">●</span></div></div>`;
+ $('#mscr').innerHTML=`<div class="ill"><div class="bar"><i></i>Muse${m[3]?`<em>${m[3]}</em>`:''}</div><div class="body">${m[2]}</div><div class="in"><span>اكتب لـ Muse…</span><span aria-hidden="true">●</span></div></div>`;
  $('#mnote').textContent='رسم توضيحي للخطوة';
  const v=document.createElement('video');
  Object.assign(v,{muted:true,loop:true,playsInline:true,autoplay:!reduce,controls:reduce});
  v.setAttribute('aria-label','فيديو حقيقي للخطوة: '+m[0]);
- v.addEventListener('loadeddata',()=>{$('#mscr').appendChild(v);$('#mnote').textContent='تسجيل حقيقي من تطبيق Meta AI'},{once:true});
+ v.addEventListener('loadeddata',()=>{$('#mscr').appendChild(v);$('#mnote').textContent='تسجيل حقيقي من Muse'},{once:true});
  v.src='media/muse/'+(curM+1)+'.mp4';
 };
 $('#msteps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;curM=+b.dataset.i;renderMuse();$('#mst'+curM).focus()});
 renderMuse();
+
+/* lark dola */
+const LK=[
+ {k:'Sheets',c:'#00b42a',n:'Sheets وExcel',
+  w:`<div class="tb"><s></s><s></s><s></s>مبيعات_الربع.xlsx<em>Dola</em></div><div class="bd"><table><tr><th>المنطقة</th><th>أكتوبر</th><th>نوفمبر</th><th class="hl">التغيّر</th></tr><tr><td>القاهرة</td><td>٤٢٠</td><td>٤٦٥</td><td class="hl">+١١٪</td></tr><tr><td>الإسكندرية</td><td>٣١٠</td><td>٢٧٢</td><td class="hl">-١٢٪</td></tr><tr><td>الدلتا</td><td>١٩٠</td><td>٢٠٥</td><td class="hl">+٨٪</td></tr></table><div class="dola"><b>Dola</b>ضفت عمود «التغيّر» بمعادلة، ولوّنت الإسكندرية لأنها الوحيدة اللي نزلت.</div></div>`,
+  s:['افتح الشيت في Lark، أو ارفع ملف Excel في Lark Drive.','افتح Dola واكتب المطلوب، واذكر اسم الشيت أو الأعمدة.','راجع المعادلات والأرقام اللي اتضافت قبل ما تشاركه.'],
+  p:'في شيت «مبيعات الربع»: ضيف عمود اسمه «التغيّر» يحسب نسبة الفرق بين أكتوبر ونوفمبر لكل منطقة، ولوّن أي منطقة نزلت بالأحمر. وبعدين اكتبلي ٣ ملاحظات عن النتايج. اشتغل على نسخة من الشيت مش على الأصل.'},
+ {k:'Slides',c:'#ff7d00',n:'Slides وPPT',
+  w:`<div class="tb"><s></s><s></s><s></s>عرض_الإدارة.pptx<em>Dola</em></div><div class="bd"><div class="sl"><div><b>الأهداف</b><i class="ln"></i><i class="ln"></i></div><div class="n"><b>النتايج</b><i class="ln"></i><i class="ln" style="width:60%"></i></div><div class="n"><b>الخطوة الجاية</b><i class="ln"></i></div></div><div class="dola"><b>Dola</b>اختصرت شريحة النتايج لـ ٣ نقط، وضفت شريحة «الخطوة الجاية»، وكتبت ملاحظات المتحدث لكل شريحة.</div></div>`,
+  s:['افتح العرض في Lark Slides، أو ارفع ملف PPT.','قول لـ Dola التعديل بالظبط: أنهي شريحة، وإيه اللي يتغير.','اطلب نسخة جديدة بدل التعديل على الأصل، وقارن بينهم.'],
+  p:'في العرض ده: اختصر كل شريحة لـ ٣ نقط بحد أقصى، وخلّي العناوين جمل بتقول الخلاصة، وضيف شريحة أخيرة اسمها «الخطوة الجاية» فيها ٣ قرارات مطلوبة، واكتب ملاحظات للمتحدث تحت كل شريحة. اعمل التعديلات في نسخة جديدة.'},
+ {k:'Docs',c:'#3370ff',n:'Docs',
+  w:`<div class="tb"><s></s><s></s><s></s>محضر_اجتماع_المشروع<em>Dola</em></div><div class="bd"><i class="ln"></i><i class="ln" style="width:85%"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:70%"></i><div class="dola"><b>Dola</b><b style="color:#1f2329">الملخص:</b> اتفقنا على موعد التسليم ١٥ يناير.<br><b style="color:#1f2329">المهام:</b> أحمد: التصميم · سارة: الميزانية</div></div>`,
+  s:['افتح المستند في Lark Docs.','اطلب من Dola ملخص أو مسودة أو إعادة صياغة.','راجع الأسماء والتواريخ بنفسك.'],
+  p:'لخّص المستند ده في ٥ نقط، وطلّع جدول بالمهام: المهمة | المسؤول | الموعد. ولو في مهمة من غير مسؤول أو موعد، اكتب «غير محدد» ومتخمنش.'},
+ {k:'Chats',c:'#7f3bf5',n:'Messenger والاجتماعات',
+  w:`<div class="tb"><s></s><s></s><s></s>جروب فريق المبيعات · ٨٤ رسالة جديدة<em>Dola</em></div><div class="bd"><div class="dola"><b>Dola</b>ملخص آخر يومين:<br>١. العميل طلب خصم ٥٪<br>٢. محتاجين موافقة المدير قبل الخميس<br>٣. العرض الجديد هيتبعت بكرة</div></div>`,
+  s:['افتح الجروب أو تسجيل الاجتماع.','اطلب ملخص للي فاتك، أو المهام المطلوبة منك.','حوّل النقط لمهام أو رد في الجروب.'],
+  p:'لخّصلي رسايل الجروب ده من امبارح لحد دلوقتي في ٥ نقط، وطلّعلي أي حاجة مطلوبة مني أنا بالاسم، ومين طلبها.'},
+ {k:'Base',c:'#00b8a9',n:'Base',
+  w:`<div class="tb"><s></s><s></s><s></s>متابعة الطلبات<em>AI</em></div><div class="bd"><table><tr><th>الطلب</th><th>تاريخ التسليم</th><th class="hl">الحالة</th></tr><tr><td>#٢٠١</td><td>١٠ ديسمبر</td><td class="hl">متأخر</td></tr><tr><td>#٢٠٢</td><td>٢٠ ديسمبر</td><td class="hl">في الميعاد</td></tr></table><div class="dola"><b>معادلة مقترحة</b>IF(تاريخ التسليم &lt; TODAY(), "متأخر", "في الميعاد")</div></div>`,
+  s:['في Base ضيف Field من نوع Formula.','افتح محرر المعادلات واستخدم خيار توليد المعادلة بالـ AI.','اوصف المطلوب بالكلام، وجرّب المعادلة على صفين قبل ما تعتمدها.'],
+  p:'لو تاريخ التسليم عدّى ولسه الحالة مش «تم»، اكتب «متأخر». غير كده اكتب «في الميعاد».'}
+];
+let curLk=0;
+const renderLk=()=>{
+ $('#lkApps').innerHTML=LK.map((a,i)=>`<button role="tab" id="lk${i}" aria-selected="${i===curLk}" data-i="${i}"><i style="background:${a.c}"></i>${a.n}</button>`).join('');
+ const a=LK[curLk];$('#lkWin').innerHTML=a.w;
+ $('#lkSteps').innerHTML=`<h3>${a.n} مع Dola</h3><ol>${a.s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="copybox lt" id="lkp"><button class="copy" data-copy="lkp">نسخ</button><span>${esc(a.p)}</span></div>`;
+};
+$('#lkApps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;curLk=+b.dataset.i;renderLk();$('#lk'+curLk).focus()});
+renderLk();
 
 /* chat play */
 const play=()=>{
@@ -808,7 +1075,7 @@ const TOOLS=[
  {k:'gpt',sub:'من OpenAI',good:['أدوات كتير في مكان واحد: صور، صوت، بحث، تحليل بيانات','توليد وتعديل الصور للبوستات والعروض','Voice mode للمحادثة الصوتية وأنت ماشي','Agent mode وDeep Research للمهام والبحث الطويل','Custom GPTs تعمل منها مساعد لفريقك'],
   bars:[['الكتابة',85],['الملفات الطويلة',80],['البرمجة',90],['الصور',95],['الصوت',95]],
   tip:'ابدأ بـ ChatGPT لما المهمة محتاجة صور أو صوت أو أدوات متنوعة.'},
- {k:'muse',sub:'Muse Spark من Meta، بيشغّل Meta AI',good:['موجود جوه WhatsApp وInstagram وMessenger من غير تطبيق جديد','مهام سريعة من الموبايل: رد، فكرة، ترجمة','فهم الصور: صوّر فاتورة أو لافتة واسأل عنها','أفكار ومحتوى للسوشيال ميديا','مجاني ومتاح لمعظم الناس'],
+ {k:'muse',sub:'Agent شخصي من Meta',good:['بينفّذ مهام بالنيابة عنك: يخطط، ويحجز، ويشتري بعد موافقتك','موجود على muse.ai، وفي تطبيق، وجوه WhatsApp','مهام سريعة من الموبايل: رد، ترجمة، فكرة','فهم الصور: صوّر فاتورة واسأل عنها','فيه خطة مجانية، وخطط مدفوعة للاستخدام الكتير'],
   bars:[['الكتابة',75],['الملفات الطويلة',55],['البرمجة',65],['الصور',85],['الصوت',75]],
   tip:'ابدأ بـ Muse للحاجات السريعة وأنت على الموبايل أو جوه WhatsApp.'}
 ];
@@ -820,7 +1087,7 @@ const TASKS=[
  {n:'كتابة إيميل رسمي',t:'claude',alt:'gpt',why:'صياغته طبيعية ومظبوطة في النبرة، وبيلتزم بالطول والأسلوب اللي بتطلبه.',p:'اكتب إيميل لعميل اسمه [الاسم] بنعتذر فيه عن تأخير التسليم ٣ أيام بسبب [السبب].\nالنبرة: محترمة ومباشرة من غير مبالغة في الاعتذار.\nاقترح موعد جديد وعرض تعويض بسيط.\nأقل من ١٢٠ كلمة.'},
  {n:'تحليل شيت Excel',t:'gpt',alt:'claude',why:'بيشغّل تحليل بيانات فعلي على الملف ويطلع رسومات بيانية جاهزة. Claude كمان ممتاز هنا وبيطلع Dashboard تفاعلي.',p:'ده شيت مبيعات ٢٠٢٦. عايز:\n١. إجمالي المبيعات لكل شهر ولكل منطقة\n٢. أكتر ٥ منتجات نمواً وأكتر ٥ تراجعاً\n٣. رسم بياني واحد يوضح الاتجاه\n٤. ٣ ملاحظات مهمة لاجتماع الإدارة\nقبل ما تبدأ، قولي لو في بيانات ناقصة أو غريبة.'},
  {n:'صورة لبوست أو عرض',t:'gpt',alt:'muse',why:'توليد وتعديل الصور فيه قوي، وبيكتب نص عربي جوه الصورة أحسن من زمان. Muse بديل سريع من جوه Instagram.',p:'صمّم صورة مربعة لبوست LinkedIn عن إطلاق خدمة [اسم الخدمة].\nالأسلوب: بسيط ومودرن، خلفية فاتحة، ألوان الشركة [الألوان].\nمن غير أشخاص. سيب مساحة فاضية فوق للعنوان.'},
- {n:'رد سريع من الموبايل',t:'muse',alt:'gpt',why:'موجود جوه WhatsApp اللي أنت فاتحه أصلاً، فمش محتاج تفتح تطبيق تاني لحاجة صغيرة.',p:'@Meta AI صيغلي رد مهذب ومختصر للرسالة دي، أقول فيه إني هرد بالتفاصيل بكرة الصبح:\n«[الرسالة]»'},
+ {n:'رد سريع من الموبايل',t:'muse',alt:'gpt',why:'موجود جوه WhatsApp اللي أنت فاتحه أصلاً، فمش محتاج تفتح تطبيق تاني لحاجة صغيرة.',p:'صيغلي رد مهذب ومختصر للرسالة دي، أقول فيه إني هرد بالتفاصيل بكرة الصبح:\n«[الرسالة]»'},
  {n:'بحث عن معلومة حديثة',t:'gpt',alt:'claude',why:'Deep Research بيدوّر في مصادر كتير ويرجعلك تقرير بالمراجع. Claude عنده Research بنفس الفكرة.',p:'اعمل بحث عن أحدث التوجهات في [المجال] في السوق المصري والخليجي خلال آخر ٦ شهور.\nعايز: ٥ توجهات رئيسية، مثال حقيقي لكل واحد، ورابط المصدر.\nفرّق بين الحقيقة المؤكدة والتوقعات.'},
  {n:'أتمتة أو كود',t:'claude',alt:'gpt',why:'Claude Code بيشتغل كـ Agent كامل: يقرأ المشروع ويكتب الكود ويشغّل الاختبارات.',p:'عايز سكريبت Python ياخد كل ملفات Excel في فولدر [المسار]، يجمعها في شيت واحد، ويشيل الصفوف المكررة.\nاشرحلي كل خطوة بتعليق بسيط، وقولي أشغّله إزاي على Windows.'},
  {n:'أفكار وعصف ذهني',t:'muse',alt:'claude',why:'سريع ومرن في توليد أفكار كتير لمحتوى السوشيال ميديا، وتقدر تكمل على أي أداة تانية بعدها.',p:'اديني ١٥ فكرة بوست لشهر [الشهر] لشركة بتشتغل في [المجال].\nقسّمهم: ٥ تعليمي، ٥ ورا الكواليس، ٥ تفاعلي (سؤال أو استطلاع).\nكل فكرة في سطر واحد.'},
@@ -869,7 +1136,7 @@ const DEPT={
  'المبيعات':[
   ['claude','تحضير مكالمة عميل','عندي مكالمة مع [الشركة] في مجال [المجال]. جهّزلي:\n- ٥ أسئلة تكشف احتياجهم\n- ٣ اعتراضات متوقعة وطريقة الرد\n- جملة افتتاحية قوية'],
   ['gpt','تحليل خط المبيعات','حلّل الشيت المرفق للفرص المفتوحة.\nمين الأقرب للإغلاق؟ مين متأخر أكتر من ٣٠ يوم؟\nاقترح خطوة متابعة لكل فرصة.'],
-  ['muse','متابعة على WhatsApp','@Meta AI اكتب رسالة متابعة لطيفة لعميل ماردش من أسبوع على عرض السعر، من غير ضغط.']
+  ['muse','متابعة على WhatsApp','اكتب رسالة متابعة لطيفة لعميل ماردش من أسبوع على عرض السعر، من غير ضغط.']
  ],
  'التسويق':[
   ['gpt','خطة محتوى شهرية','اعمل خطة محتوى لشهر [الشهر] على Instagram وLinkedIn لـ [المنتج].\nجدول: اليوم | المنصة | الفكرة | نوع البوست | الـ CTA.'],
@@ -883,7 +1150,7 @@ const DEPT={
  ],
  'خدمة العملاء':[
   ['claude','قاعدة ردود جاهزة','من الشكاوى المرفقة، طلّع أكتر ١٠ مشاكل متكررة واكتب رد نموذجي لكل واحدة.\nالنبرة: متعاطفة ومختصرة.'],
-  ['muse','ترجمة رد سريع','@Meta AI ترجم الرد ده للإنجليزي بنبرة ودودة ومهنية: [الرد]'],
+  ['muse','ترجمة رد سريع','ترجم الرد ده للإنجليزي بنبرة ودودة ومهنية: [الرد]'],
   ['gpt','تحليل رضا العملاء','حلّل تقييمات العملاء المرفقة: نسبة الإيجابي والسلبي، أكتر ٥ مواضيع متكررة، و٣ تحسينات مقترحة.']
  ]
 };
@@ -924,6 +1191,7 @@ const renderQ=()=>{
  const q=$('#q');
  if(qi>=QZ.length){
   const msg=score===QZ.length?'ممتاز! أنت جاهز تبدأ تستخدم AI في شغلك.':score>=4?'كويس جداً. راجع الأسئلة اللي غلطت فيها.':'محتاج تراجع الدروس تاني، وجرّب كمان مرة.';
+  if(!(P.st.quiz||[])[0])setTimeout(()=>markStep('quiz',0,true),300);
   q.innerHTML=`<div class="final"><b>${ar(score)} / ${ar(QZ.length)}</b><p style="margin:12px auto">${msg}</p><button class="btn pri" id="qr">أعد الاختبار</button></div>`;
   $('#qr').addEventListener('click',()=>{qi=0;score=0;answered=[];renderQ()});return;
  }
@@ -939,6 +1207,9 @@ const renderQ=()=>{
  $('#qn').addEventListener('click',()=>{qi++;renderQ()});
 };
 renderQ();
+
+/* init lessons */
+ids.forEach(id=>{lhead(id);renderPrac(id)});renderMods();renderCert();
 
 /* copy */
 const toast=$('#toast');
