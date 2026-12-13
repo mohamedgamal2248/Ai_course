@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كورس الذكاء الاصطناعي للفريق</title>
-<meta name="claude:search" content="كورس تفاعلي باللغة العربية لتعليم الموظفين استخدام AI Agents وأدوات Claude وChatGPT وMuse في الشغل اليومي. فيه رسم متحرك لدورة عمل الـ Agent، مقارنة بين الأدوات، أداة لاختيار الأداة المناسبة لكل مهمة، مُنشئ Prompts، أمثلة لكل قسم، قواعد الاستخدام الآمن، واختبار قصير. تصميم أبيض وأسود بلمسات صفراء، يشبه دليل تدريب داخلي أو onboarding course.">
+<meta name="claude:search" content="كورس تفاعلي باللغة العربية لتعليم الموظفين استخدام AI Agents وأدوات Claude وChatGPT وMuse في الشغل اليومي. فيه رسم متحرك لدورة عمل الـ Agent، مقارنة بين الأدوات، أداة لاختيار الأداة المناسبة لكل مهمة، مهارات الـ 4D، تقنيات Prompt Engineering قبل وبعد، مُنشئ Prompts، أمثلة لكل قسم، قاموس مصطلحات بالبحث، مكتبة كورسات مجانية ومفتوحة المصدر، قواعد الاستخدام الآمن، واختبار قصير. تصميم أبيض وأسود بلمسات صفراء، يشبه دليل تدريب داخلي أو onboarding course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -195,8 +195,67 @@ nav.scroll a:hover,nav.scroll a.on{color:var(--ink);background:var(--con2)}
 footer{padding:32px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:15px;transition:transform .3s;z-index:50}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:15px;transition:transform .3s,visibility .3s;z-index:50;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+/* fluency */
+.ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:980px){.ds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ds{grid-template-columns:1fr}}
+.d4{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.d4 .L{width:52px;height:52px;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 24px/1 ui-sans-serif,system-ui,sans-serif}
+.d4 h3{margin:0}
+.d4 h3 small{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.d4 p{font-size:15px;margin:0}
+.d4 .ask{margin-top:auto;padding:12px;border-radius:12px;background:var(--con2);font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-radius:18px;overflow:hidden}
+@media(max-width:700px){.modes{grid-template-columns:1fr}}
+.modes div{padding:20px;font-size:15px}
+.modes b{display:block;font-size:18px}
+.modes span{font-size:13px;opacity:.75}
+/* techniques */
+.tech{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;margin-top:28px;align-items:start}
+@media(max-width:860px){.tech{grid-template-columns:1fr}}
+.tlist{display:flex;flex-direction:column;gap:6px}
+@media(max-width:860px){.tlist{flex-direction:row;overflow-x:auto;padding-bottom:6px}.tlist .tb{flex:none}}
+.tb{text-align:start;min-height:48px;padding:10px 16px;border-radius:12px;border:1.5px solid transparent;background:transparent;font-size:16px;display:flex;gap:10px;align-items:center}
+.tb i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--con);display:grid;place-items:center;font-size:13px;flex:none}
+.tb[aria-selected=true]{background:var(--card);border-color:var(--ink);font-weight:600}
+.tb[aria-selected=true] i{background:var(--acc);color:#111}
+.tview{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+@media(max-width:600px){.ba{grid-template-columns:1fr}}
+.ba>div{border-radius:14px;padding:14px;font-size:15px;white-space:pre-wrap}
+.ba .bef{background:#fde8e6;color:#5a140c}
+.ba .aft{background:#e9f7ec;color:#0d3d1a}
+.ba b{display:block;font-size:13px;margin-bottom:6px;white-space:normal}
+/* glossary */
+.gsearch{width:100%;max-width:480px;font-size:16px;min-height:48px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);margin-top:20px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:20px}
+.term{background:var(--card);border-radius:16px;padding:18px;border:1.5px solid var(--line)}
+.term b{display:block;font-size:18px;direction:ltr;text-align:right}
+.term em{font-style:normal;color:var(--mute);font-size:14px}
+.term p{font-size:15px;margin:6px 0 0}
+.gnone{color:var(--mute);margin-top:16px}
+/* library */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.crs{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.crs .hd{display:flex;gap:12px;align-items:center}
+.crs .lg{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;font-family:ui-sans-serif,system-ui,sans-serif}
+.crs h3{margin:0;font-size:19px;direction:ltr;text-align:right}
+.crs small{color:var(--mute);font-size:14px}
+.crs p{font-size:15px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--con2)}
+.tags span.y{background:var(--acc);color:#111}
+.crs .start{font-size:14px;padding:10px 12px;border-radius:12px;background:var(--con2)}
+.crs a.btn{margin-top:auto;align-self:flex-start;font-size:15px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+@media(max-width:760px){.paths{grid-template-columns:1fr}}
+.path{border-radius:20px;padding:24px;background:var(--con2)}
+.path ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:w}
+.path li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.path li b{font-size:14px}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -208,12 +267,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <a class="logo" href="#top"><i><b></b></i>أكاديمية AI</a>
     <nav class="scroll" id="nav">
       <a href="#agent">ما هو الـ Agent</a>
+      <a href="#fluency">الـ 4D</a>
       <a href="#tools">الأدوات الثلاثة</a>
       <a href="#pick">اختار الأداة</a>
       <a href="#prompt">كتابة الـ Prompt</a>
+      <a href="#tech">تقنيات الـ Prompt</a>
       <a href="#teams">أمثلة للأقسام</a>
       <a href="#workflow">شغل بالـ Agent</a>
       <a href="#rules">قواعد الأمان</a>
+      <a href="#glossary">القاموس</a>
+      <a href="#library">كورسات مجانية</a>
       <a href="#quiz">اختبر نفسك</a>
     </nav>
   </div>
@@ -225,7 +288,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section class="band hero">
   <div class="wrap">
     <div>
-      <p class="mute" style="margin-bottom:10px">كورس داخلي للفريق · ٨ دروس قصيرة · حوالي ٤٥ دقيقة</p>
+      <p class="mute" style="margin-bottom:10px">كورس داخلي للفريق · ١٢ درس قصير · حوالي ٩٠ دقيقة</p>
       <h1>خلّي الذكاء الاصطناعي <mark>يشتغل معاك</mark>، مش بس يرد عليك</h1>
       <p class="lead">دليل عملي يشرح إزاي تستخدم AI Agents في شغلك اليومي، وإمتى تختار Claude أو ChatGPT أو Muse، وإزاي تكتب طلب واضح يطلع نتيجة صح من أول مرة.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
@@ -234,8 +297,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       </div>
       <div class="stats">
         <div><b>٣</b><span>أدوات بنقارن بينها</span></div>
-        <div><b>٢٤</b><span>Prompt جاهز للنسخ</span></div>
-        <div><b>٦</b><span>أسئلة في الاختبار</span></div>
+        <div><b>٣٢</b><span>Prompt جاهز للنسخ</span></div>
+        <div><b>٩</b><span>كورسات مجانية مختارة</span></div>
       </div>
     </div>
     <div class="stage" aria-label="رسم متحرك لدورة عمل الـ Agent">
@@ -309,7 +372,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section class="band gray" id="tools">
+<section class="band gray" id="fluency">
+  <div class="wrap">
+    <h2>الـ 4D: أربع مهارات تخليك تستخدم AI صح</h2>
+    <p class="lead">إطار AI Fluency من كورسات Anthropic بيلخّص الاستخدام الذكي في ٤ مهارات، كل واحدة بتبدأ بحرف D. مش محتاج تحفظ المصطلحات، المهم تسأل نفسك السؤال اللي تحت كل كارت.</p>
+    <div class="ds" id="ds"></div>
+    <h3 style="margin-top:48px">وتلات طرق تشتغل بيها مع الـ AI</h3>
+    <div class="modes">
+      <div style="background:var(--con)"><span>بتسلّمه مهمة محددة</span><b>Automation</b>الأتمتة: «ترجم الملف ده». مهمة واضحة، وأنت بتراجع النتيجة في الآخر.</div>
+      <div style="background:var(--ink);color:var(--bg)"><span>بتفكروا مع بعض</span><b>Augmentation</b>التعاون: تتناقشوا وتعدّلوا سوا لحد ما توصلوا لأحسن نتيجة. ده أكتر استخدام في المكتب.</div>
+      <div style="background:var(--acc);color:#111"><span>بيشتغل لوحده</span><b>Agency</b>الاستقلالية: Agent بينفّذ خطوات كتير بنفسه في حدود أنت حاطتها، وبيرجعلك في القرارات المهمة.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tools">
   <div class="wrap">
     <h2>تلات أدوات، لكل واحدة نقطة قوة</h2>
     <p class="lead">مفيش أداة «الأحسن في كل حاجة». الفكرة إنك تعرف كل واحدة بتلمع في إيه، وتختار حسب المهمة.</p>
@@ -318,7 +395,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section class="band" id="pick">
+<section class="band gray" id="pick">
   <div class="wrap">
     <h2>عندك مهمة؟ اختار الأداة المناسبة</h2>
     <p class="lead">دوس على نوع المهمة، وهتلاقي الأداة المقترحة وسبب الاختيار وPrompt جاهز تنسخه.</p>
@@ -329,7 +406,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section class="band gray" id="prompt">
+<section class="band" id="prompt">
   <div class="wrap">
     <h2>الـ Prompt الكويس فيه ٥ عناصر</h2>
     <p class="lead">أغلب النتائج الضعيفة سببها طلب ناقص، مش أداة ضعيفة. املا الخانات وشوف الـ Prompt بيتبني قدامك.</p>
@@ -348,6 +425,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <div class="score"><span id="sLbl">قوة الـ Prompt</span><div class="bar"><i id="sBar"></i></div><b id="sNum"></b></div>
         <p class="note">نصيحة: لو النتيجة مش مظبوطة، متبدأش من الأول. قول «خلّيها أقصر» أو «ركّز على النقطة التالتة». الحوار نفسه جزء من الـ Prompt.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band gray" id="tech">
+  <div class="wrap">
+    <h2>٨ تقنيات من دروس Prompt Engineering</h2>
+    <p class="lead">ملخص مبسط للتقنيات اللي بيشرحها الـ Prompt Engineering Interactive Tutorial المفتوح المصدر من Anthropic، ونفس الأفكار موجودة في دروس OpenAI Academy. اختار تقنية وشوف الطلب قبلها وبعدها.</p>
+    <div class="tech">
+      <div class="tlist" id="tlist" role="tablist" aria-label="تقنيات الـ Prompt"></div>
+      <div class="tview" id="tview" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -404,10 +492,53 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
+<section class="band gray" id="glossary">
+  <div class="wrap">
+    <h2>قاموس المصطلحات</h2>
+    <p class="lead">أهم المصطلحات اللي هتقابلها في أي كورس أو أداة، مشروحة في سطرين.</p>
+    <label for="gq" class="mute" style="display:block;margin-top:16px;font-size:15px">دوّر على مصطلح</label>
+    <input id="gq" class="gsearch" type="search" placeholder="مثلاً: Token أو هلوسة" autocomplete="off">
+    <div class="gl" id="gl"></div>
+    <p class="gnone" id="gnone" hidden>مفيش مصطلح بالاسم ده.</p>
+  </div>
+</section>
+
+<section class="band" id="library">
+  <div class="wrap">
+    <h2>كورسات مجانية تكمّل بيها</h2>
+    <p class="lead">اخترنا أهم الكورسات المجانية والمفتوحة المصدر من Anthropic وOpenAI وMicrosoft وغيرهم. الكورس ده ملخص ليها، ولو عايز تتعمق ابدأ من هنا.</p>
+    <div class="chips" id="libF" role="tablist" aria-label="فلترة الكورسات" style="margin-top:20px"></div>
+    <div class="lib" id="lib"></div>
+    <div class="paths">
+      <div class="path">
+        <h3>مسار الموظف</h3>
+        <p class="mute" style="font-size:15px;margin:0">مش محتاج برمجة. حوالي ساعتين في الأسبوع.</p>
+        <ol>
+          <li><b>الأسبوع ١</b><span>خلّص الكورس ده، وبعدين Claude 101 وAI Fluency في Claude Academy.</span></li>
+          <li><b>الأسبوع ٢</b><span>مسار الأساسيات في OpenAI Academy، وجرّب كل تقنية على شغلك الحقيقي.</span></li>
+          <li><b>الأسبوع ٣</b><span>نسخة Google Sheets من دروس الـ Prompt Engineering، واعمل مكتبة Prompts لقسمك.</span></li>
+          <li><b>بعد كده</b><span>Elements of AI لو حابب تفهم الصورة الأكبر من غير تفاصيل تقنية.</span></li>
+        </ol>
+      </div>
+      <div class="path" style="background:#111;color:#efefea">
+        <h3>مسار المطوّر</h3>
+        <p style="font-size:15px;margin:0;color:#b5b5ae">محتاج Python أساسي. حوالي ٤ ساعات في الأسبوع.</p>
+        <ol>
+          <li><b>الأسبوع ١</b><span>Generative AI for Beginners من Microsoft، أول ٦ دروس.</span></li>
+          <li><b>الأسبوع ٢</b><span>Repository الـ anthropics/courses، وكورسات Claude Code وClaude API في Claude Academy.</span></li>
+          <li><b>الأسبوع ٣</b><span>AI Agents for Beginners من Microsoft، كل الدروس.</span></li>
+          <li><b>الأسبوع ٤</b><span>Hugging Face Agents Course، وطلّع الشهادة المجانية.</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">المعلومات دي اتجمعت في ديسمبر ٢٠٢٦. عدد الدروس والشهادات بيتغير، فراجع صفحة كل كورس قبل ما تبدأ.</p>
+  </div>
+</section>
+
 <section class="band gray" id="quiz">
   <div class="wrap">
     <h2 style="text-align:center">اختبر نفسك</h2>
-    <p class="lead" style="text-align:center;margin-inline:auto">٦ أسئلة سريعة تتأكد بيها إنك فاهم الأساسيات.</p>
+    <p class="lead" style="text-align:center;margin-inline:auto">٨ أسئلة سريعة تتأكد بيها إنك فاهم الأساسيات.</p>
     <div class="quiz"><div class="q" id="q"></div></div>
   </div>
 </section>
@@ -466,8 +597,8 @@ if(reduce){runner.setAttribute('cx',C[0]);runner.setAttribute('cy',C[1]-R);setSt
 else requestAnimationFrame(frame);
 
 /* modules */
-const MODS=[['agent','الدرس ١','الفرق بين Chatbot وAgent','٥ دقائق'],['tools','الدرس ٢','Claude وChatGPT وMuse','٨ دقائق'],['pick','الدرس ٣','تختار الأداة إزاي','٥ دقائق'],['prompt','الدرس ٤','كتابة Prompt قوي','٨ دقائق'],['teams','الدرس ٥','أمثلة لكل قسم','٧ دقائق'],['workflow','الدرس ٦','الشغل مع Agent','٥ دقائق'],['rules','الدرس ٧','قواعد الأمان','٤ دقائق'],['quiz','الدرس ٨','اختبر نفسك','٣ دقائق']];
-$('#mods').innerHTML=MODS.map(m=>`<a href="#${m[0]}"><small>${m[1]}</small><b>${m[2]}</b><em>${m[3]}</em></a>`).join('');
+const MODS=[['agent','الفرق بين Chatbot وAgent','٥ دقائق'],['fluency','مهارات الـ 4D','٧ دقائق'],['tools','Claude وChatGPT وMuse','٨ دقائق'],['pick','تختار الأداة إزاي','٥ دقائق'],['prompt','كتابة Prompt قوي','٨ دقائق'],['tech','٨ تقنيات للـ Prompt','١٢ دقيقة'],['teams','أمثلة لكل قسم','٧ دقائق'],['workflow','الشغل مع Agent','٥ دقائق'],['rules','قواعد الأمان','٤ دقائق'],['glossary','قاموس المصطلحات','٨ دقائق'],['library','كورسات مجانية','٥ دقائق'],['quiz','اختبر نفسك','٤ دقائق']];
+$('#mods').innerHTML=MODS.map((m,i)=>`<a href="#${m[0]}"><small>الدرس ${ar(i+1)}</small><b>${m[1]}</b><em>${m[2]}</em></a>`).join('');
 
 /* parts */
 const PARTS=[
@@ -477,6 +608,80 @@ const PARTS=[
  ['الذاكرة (Memory)','اللي بيفتكره عنك وعن المشروع: ملفات الـ Project، التفضيلات، المحادثات اللي فاتت.','<rect x="7" y="12" width="30" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M13 12V7M22 12V7M31 12V7M13 37v-5M22 37v-5M31 37v-5" stroke="currentColor" stroke-width="3"/>']
 ];
 $('#parts').innerHTML=PARTS.map(p=>`<div class="part"><svg viewBox="0 0 44 44">${p[2]}</svg><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+
+/* 4D */
+const D4=[['Delegation','التفويض','تقرر إيه اللي تعمله أنت، وإيه اللي تديه للـ AI، وأنهي أداة تناسب المهمة.','هل المهمة دي محتاجة حكمي الشخصي، ولا الـ AI يقدر يعملها أسرع وأنا أراجع؟'],['Description','الوصف','توصف المطلوب بوضوح: النتيجة اللي عايزها، وطريقة الشغل، وأسلوب الأداة معاك.','لو اديت الطلب ده لزميل جديد، هيفهم المطلوب من غير ما يسألني؟'],['Discernment','التمييز','تقيّم النتيجة بعين ناقدة: صح ولا غلط؟ ناقصة؟ فيها معلومة مخترعة؟','هل أقدر أدافع عن كل رقم وجملة في النتيجة دي قدام مديري؟'],['Diligence','المسؤولية','تستخدمه بأمانة: تحمي البيانات، وتوضح إنك استعنت بـ AI، وتتحمل مسؤولية النتيجة.','هل في حاجة هنا سرية؟ وهل لازم أقول إني استخدمت AI؟']];
+$('#ds').innerHTML=D4.map((d,i)=>`<div class="d4"><span class="L">D${i+1}</span><h3>${d[1]}<small>${d[0]}</small></h3><p>${d[2]}</p><div class="ask"><b>اسأل نفسك:</b> ${d[3]}</div></div>`).join('');
+
+/* techniques */
+const TECH=[
+ ['كن واضح ومباشر','Be clear and direct','الـ AI ميعرفش حاجة عن شغلك. اكتب المطلوب بالظبط كأنك بتكلم زميل لسه متعيّن النهارده.','اكتب حاجة عن المنتج الجديد','اكتب وصف للمنتج الجديد [الاسم] لصفحة الموقع.\nالجمهور: أصحاب المحلات الصغيرة.\n٣ فقرات قصيرة، وابدأ بالمشكلة اللي المنتج بيحلها.'],
+ ['اديله دور','Role prompting','لما تحدد دور، الأداة بتختار المفردات والعمق المناسبين للدور ده.','راجع العقد ده','أنت محامي شركات خبرة ١٥ سنة في عقود التوريد.\nراجع العقد ده من وجهة نظر المشتري، وطلّع البنود اللي ممكن تضرنا.'],
+ ['افصل البيانات عن التعليمات','XML tags','حط النص أو البيانات بين علامات واضحة، عشان الأداة متخلطش بين كلامك والمحتوى.','لخّص ده: العميل بيقول إن الطلب اتأخر وعايز يلغي…','لخّص شكوى العميل اللي بين العلامات في سطرين، وحدد طلبه.\n<شكوى>\nالعميل بيقول إن الطلب اتأخر وعايز يلغي…\n</شكوى>'],
+ ['حدد شكل النتيجة','Output formatting','لو عارف هتستخدم النتيجة فين، قول الشكل: جدول، نقط، JSON، رسالة واتساب.','قارن بين المورّدين','قارن بين المورّدين التلاتة في جدول:\nالمورّد | السعر | مدة التوريد | الضمان | ملاحظة\nوبعد الجدول، سطر واحد بالترشيح.'],
+ ['خلّيه يفكر خطوة بخطوة','Chain of thought','في المسائل المعقدة، اطلب منه يفكر بصوت عالي الأول. النتيجة بتبقى أدق، وتقدر تشوف منطقه.','أنهي عرض أوفر لينا؟','قارن العرضين المرفقين.\nفكّر خطوة بخطوة: احسب التكلفة الكلية على ٣ سنين لكل عرض، وبعدين قارن.\nاكتب الحسابات الأول، وفي الآخر الترشيح.'],
+ ['اديله أمثلة','Few-shot examples','مثالين أو تلاتة من اللي عاجبك بيوصّلوا الأسلوب أحسن من أي وصف.','اكتب ردود على تقييمات العملاء','اكتب ردود على التقييمات الجديدة بنفس أسلوب الأمثلة دي:\nمثال ١: «شكراً يا أستاذ كريم! مبسوطين إن التوصيل كان سريع 🙏»\nمثال ٢: «آسفين جداً يا مدام سارة، كلمناكي على الخاص نحل المشكلة.»'],
+ ['قلّل الهلوسة','Avoid hallucinations','اسمحله يقول «مش عارف»، واطلب منه يستشهد بالجزء اللي جاب منه المعلومة.','إيه شروط الإلغاء في العقد؟','من العقد المرفق بس، إيه شروط الإلغاء؟\nانقل النص الحرفي للبند الأول، وبعدين اشرحه.\nلو مفيش بند عن الإلغاء، قول كده صراحة.'],
+ ['قسّم المهمة الكبيرة','Prompt chaining','بدل طلب واحد ضخم، اعمل سلسلة: نتيجة كل خطوة تبقى مدخل للخطوة اللي بعدها.','اعمل حملة تسويق كاملة للمنتج','الخطوة ١: حلّل الجمهور المستهدف للمنتج.\n(بعد ما يرد)\nالخطوة ٢: بناءً على التحليل ده، اقترح ٣ رسائل رئيسية.\n(بعد ما يرد)\nالخطوة ٣: اكتب ٥ بوستات لأقوى رسالة.']
+];
+let curT=0;
+const renderTech=()=>{
+ $('#tlist').innerHTML=TECH.map((t,i)=>`<button class="tb" role="tab" id="tt${i}" aria-selected="${i===curT}" data-i="${i}"><i>${ar(i+1)}</i>${t[0]}</button>`).join('');
+ const t=TECH[curT];
+ $('#tview').innerHTML=`<p class="mute en" style="margin:0 0 4px;font-size:14px">${t[1]}</p><h3 style="font-size:24px">${t[0]}</h3><p>${t[2]}</p><div class="ba"><div class="bef"><b>قبل</b>${esc(t[3])}</div><div class="aft" id="ta"><b>بعد</b><span>${esc(t[4])}</span></div></div><button class="btn" data-copy="ta">انسخ النسخة المحسّنة</button>`;
+};
+$('#tlist').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;curT=+b.dataset.i;renderTech();$('#tt'+curT).focus()});
+renderTech();
+
+/* glossary */
+const GL=[
+ ['AI Agent','وكيل ذكي','نظام بياخد هدف، يخطط، ويستخدم أدوات لوحده عشان ينفّذه على خطوات.'],
+ ['LLM','نموذج لغوي كبير','العقل اللي ورا Claude وChatGPT وMuse. اتدرب على نصوص ضخمة وبيتوقع الكلام الأنسب.'],
+ ['Prompt','الطلب','الرسالة أو التعليمات اللي بتكتبها للأداة. كل ما تبقى أوضح، النتيجة أحسن.'],
+ ['System prompt','تعليمات النظام','تعليمات ثابتة بتتحط في بداية المحادثة أو الـ Project، وبتحدد سلوك الأداة طول الوقت.'],
+ ['Token','وحدة نص','الأداة بتقرأ النص قطع صغيرة اسمها Tokens. الحدود والأسعار بتتحسب بيها.'],
+ ['Context window','مساحة السياق','أقصى كمية نص الأداة تقدر تشوفها مرة واحدة: المحادثة والملفات مع بعض.'],
+ ['Hallucination','الهلوسة','لما الأداة تقول معلومة غلط بثقة كأنها حقيقة. علشان كده المراجعة ضرورية.'],
+ ['Tool use','استخدام الأدوات','قدرة النموذج إنه يشغّل أدوات زي البحث أو الحاسبة أو الإيميل بدل ما يكتب كلام بس.'],
+ ['MCP','Model Context Protocol','معيار مفتوح بيوصّل أدوات الـ AI بالأنظمة التانية زي Google Drive وSlack وقواعد البيانات.'],
+ ['RAG','التوليد المدعوم بالبحث','الأداة بتدوّر في ملفاتك الأول، وبعدين تجاوب بناءً على اللي لقته بدل ما تعتمد على ذاكرتها.'],
+ ['Multimodal','متعدد الوسائط','نموذج بيفهم أكتر من نوع: نص وصور وصوت وملفات.'],
+ ['Few-shot','التعلم بالأمثلة','إنك تدّي الأداة كام مثال جوه الطلب عشان تقلّد نفس الأسلوب.'],
+ ['Chain of thought','التفكير خطوة بخطوة','إنك تطلب من الأداة تكتب خطوات تفكيرها قبل الإجابة النهائية.'],
+ ['Fine-tuning','التدريب الإضافي','تدريب نموذج موجود على بيانات خاصة بيك عشان يتخصص في مهمة معينة.'],
+ ['Human in the loop','إنسان في الحلقة','إن الـ Agent يقف ويستنى موافقة إنسان قبل أي خطوة مهمة.'],
+ ['Guardrails','حواجز الأمان','قواعد وحدود بتمنع الـ Agent إنه يعمل حاجة مش مسموحة أو خطيرة.'],
+ ['Reasoning model','نموذج تفكير','نموذج بياخد وقت أطول يفكر قبل ما يرد، وبيبقى أحسن في المسائل المعقدة.'],
+ ['Deep Research','البحث المعمّق','وضع بيخلي الأداة تدوّر في مصادر كتير وترجعلك تقرير منظم بالمراجع.']
+];
+const gq=$('#gq');
+const renderGl=()=>{
+ const q=gq.value.trim().toLowerCase();
+ const list=GL.filter(g=>!q||g.join(' ').toLowerCase().includes(q));
+ $('#gl').innerHTML=list.map(g=>`<div class="term"><b>${g[0]}</b><em>${g[1]}</em><p>${g[2]}</p></div>`).join('');
+ $('#gnone').hidden=list.length>0;
+};
+gq.addEventListener('input',renderGl);renderGl();
+
+/* library */
+const LIB=[
+ {f:'emp',n:'Claude Academy',by:'Anthropic',lg:['#d97757','A'],tags:['مجاني','شهادة'],d:'منصة كورسات Anthropic الرسمية، واسمها القديم Anthropic Academy. فيها مسار لغير المبرمجين عن AI Fluency، ومسارات للمطورين عن Claude API وClaude Code.',s:'ابدأ بـ Claude 101 وAI Fluency: Framework & Foundations. بعض كورسات AI Fluency موجودة كمان على Coursera.',u:'https://academy.claude.com'},
+ {f:'emp',n:'OpenAI Academy',by:'OpenAI',lg:['#10a37f','O'],tags:['مجاني','Badge'],d:'كورسات قصيرة لاستخدام ChatGPT في الشغل، وبناء Agents وWorkflows، وقيادة التحول للـ AI. محتاج حساب ChatGPT عشان تبدأ وتحفظ تقدمك.',s:'ابدأ بمسار AI Foundations. لو جبت ٨٠٪ أو أكتر في التقييم بتاخد Badge.',u:'https://academy.openai.com'},
+ {f:'emp',n:'Prompt Engineering Interactive Tutorial',by:'Anthropic · GitHub',lg:['#111','GH'],tags:['مفتوح المصدر','تفاعلي'],d:'دروس تفاعلية خطوة بخطوة عن كتابة الـ Prompts: الوضوح، الأدوار، فصل البيانات، شكل النتيجة، والأمثلة. منه اتلخصت تقنيات الدرس السادس.',s:'لو مش مبرمج، استخدم نسخة Google Sheets بدل Jupyter.',u:'https://github.com/anthropics/prompt-eng-interactive-tutorial'},
+ {f:'emp',n:'Elements of AI',by:'University of Helsinki',lg:['#2a5bd7','E'],tags:['مجاني','شهادة','لغير التقنيين'],d:'كورس مشهور بيشرح الذكاء الاصطناعي من الأساس بلغة بسيطة ومن غير برمجة: هو إيه، بيتعلم إزاي، وتأثيره على الشغل.',s:'مناسب لو عايز تفهم «إزاي بيشتغل» مش بس «أستخدمه إزاي».',u:'https://www.elementsofai.com'},
+ {f:'emp',n:'AI for Everyone',by:'DeepLearning.AI · Coursera',lg:['#e2492f','D'],tags:['المحتوى مجاني','الشهادة بفلوس'],d:'كورس Andrew Ng للمديرين والموظفين غير التقنيين: تقدر تعمل إيه بالـ AI، وإزاي تخطط لمشروع AI في شركتك.',s:'تقدر تتفرج على المحتوى ببلاش، والشهادة بفلوس أو بمساعدة مالية.',u:'https://www.coursera.org/learn/ai-for-everyone'},
+ {f:'dev',n:'anthropics/courses',by:'Anthropic · GitHub',lg:['#111','GH'],tags:['مفتوح المصدر','Python'],d:'Repository فيه كورسات Anthropic للمطورين: أساسيات الـ API، والـ Prompt Engineering، والـ Prompting في مشاريع حقيقية، والـ Tool use.',s:'اعمل Clone وافتح الـ Notebooks بالترتيب.',u:'https://github.com/anthropics/courses'},
+ {f:'dev',n:'Generative AI for Beginners',by:'Microsoft · GitHub',lg:['#0078d4','MS'],tags:['مفتوح المصدر','٢١ درس'],d:'منهج كامل لبناء تطبيقات Generative AI بـ Python وTypeScript: Prompts، وRAG، والـ Chat apps، والأمان.',s:'مترجم لعدة لغات، وفيه نسخة منفصلة لمطوري .NET.',u:'https://github.com/microsoft/generative-ai-for-beginners'},
+ {f:'agent',n:'AI Agents for Beginners',by:'Microsoft · GitHub',lg:['#0078d4','MS'],tags:['مفتوح المصدر','Agents'],d:'دروس من الفكرة للكود عن بناء AI Agents: الأدوات، والتخطيط، والـ Multi-agent، والـ Agentic RAG، والأمان.',s:'لو جديد على الـ Generative AI، خلّص الكورس اللي فوق الأول.',u:'https://github.com/microsoft/ai-agents-for-beginners'},
+ {f:'agent',n:'Hugging Face Agents Course',by:'Hugging Face',lg:['#ff9d00','HF'],tags:['مجاني','شهادة مجانية','Agents'],d:'كورس عملي من المبتدئ للمتقدم في فهم الـ Agents وبنائها، فيه Units وتمارين وتحدي نهائي.',s:'خلّص Unit 1 ونجح في الاختبار عشان تاخد أول شهادة.',u:'https://huggingface.co/learn/agents-course'}
+];
+const LF=[['all','الكل'],['emp','للموظفين'],['dev','للمطورين'],['agent','AI Agents']];let curF='all';
+const renderLib=()=>{
+ $('#libF').innerHTML=LF.map(f=>`<button class="chip" role="tab" aria-selected="${f[0]===curF}" data-f="${f[0]}">${f[1]}</button>`).join('');
+ $('#lib').innerHTML=LIB.filter(c=>curF==='all'||c.f===curF||(curF==='dev'&&c.f==='agent')).map(c=>`<article class="crs"><div class="hd"><span class="lg" style="background:${c.lg[0]}">${c.lg[1]}</span><div><h3>${c.n}</h3><small>${c.by}</small></div></div><div class="tags">${c.tags.map((t,i)=>`<span class="${i===0?'y':''}">${t}</span>`).join('')}</div><p>${c.d}</p><div class="start"><b>ابدأ من:</b> ${c.s}</div><a class="btn" href="${c.u}" target="_blank" rel="noopener">افتح الكورس</a></article>`).join('');
+};
+$('#libF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;curF=b.dataset.f;renderLib()});
+renderLib();
 
 /* chat play */
 const play=()=>{
@@ -601,6 +806,8 @@ const QZ=[
  ['أنهي Prompt أقوى؟',['اكتب إيميل','اكتب إيميل حلو للعميل','اكتب إيميل لعميل بنعتذر فيه عن تأخير ٣ أيام، نبرة محترمة، أقل من ١٠٠ كلمة، واقترح موعد جديد','إيميل اعتذار بسرعة'],2,'فيه مهمة واضحة وسياق وشكل وقيود. كل ما الطلب أوضح، النتيجة أحسن من أول مرة.'],
  ['مسموح تحط إيه في أداة AI عامة؟',['شيت مرتبات الموظفين','كلمة سر الإيميل عشان يرد بدالك','مسودة بوست عن منتج منشور على الموقع','بيانات بطاقات العملاء'],2,'المحتوى العام والمنشور أخضر. المرتبات وكلمات السر وبيانات العملاء أحمر.'],
  ['الـ Agent جهّز إيميل للمدير فيه أرقام المبيعات. تعمل إيه؟',['تبعته على طول، الـ Agent مبيغلطش','تراجع الأرقام بنفسك وبعدين تبعت','تمسحه وتكتبه من الأول','تطلب منه يبعته من غير ما تشوفه'],1,'أنت المسؤول عن النتيجة. الـ AI ممكن يغلط بثقة، فالمراجعة قبل الإرسال قاعدة ثابتة.'],
+ ['النتيجة فيها رقم مش متأكد منه. أنهي مهارة من الـ 4D محتاجها دلوقتي؟',['Delegation','Description','Discernment','Diligence'],2,'Discernment يعني تقيّم النتيجة بعين ناقدة، وتتأكد من الأرقام والمعلومات قبل ما تستخدمها.'],
+ ['عايز الأداة تكتب ردود بنفس أسلوب فريقك بالظبط. أحسن تقنية؟',['تكتب «اكتب بأسلوب حلو»','تديها ٢ أو ٣ أمثلة من ردودكم الحقيقية (Few-shot)','تطلب منها تكتب أطول','تغيّر الأداة'],1,'الأمثلة بتوصّل الأسلوب أحسن من أي وصف، والتقنية دي اسمها Few-shot.'],
  ['النتيجة طلعت طويلة ومش مركّزة. إيه أحسن خطوة؟',['تقفل المحادثة وتبدأ واحدة جديدة','تغيّر الأداة فوراً','تكمل نفس المحادثة: «اختصرها لـ ٥ نقط وركّز على التكلفة»','تقبلها زي ما هي'],2,'التعديل بالحوار أسرع وأدق، لأن الأداة فاكرة السياق اللي اديتهولها.']
 ];
 let qi=0,score=0,answered=[];
