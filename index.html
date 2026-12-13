@@ -257,6 +257,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .path li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
 .path li b{font-size:14px}
 
+/* muse */
+.muse-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+@media(max-width:860px){.muse-top{grid-template-columns:1fr}}
+.where{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.where span{padding:6px 14px;border-radius:999px;background:#fff;color:#0b1f4d;font-size:14px;font-weight:600}
+.mmodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:600px){.mmodes{grid-template-columns:1fr}}
+.mmodes div{border-radius:16px;padding:16px;background:rgba(255,255,255,.1);font-size:15px}
+.mmodes b{display:block;font-size:18px;direction:ltr;text-align:right}
+.mguide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
+@media(max-width:760px){.mguide{grid-template-columns:1fr}}
+.msteps{display:flex;flex-direction:column;gap:8px}
+.ms{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;text-align:start;padding:16px;border-radius:16px;border:1.5px solid rgba(255,255,255,.18);background:transparent;color:inherit;min-height:48px}
+.ms i{font-style:normal;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:700}
+.ms b{display:block;font-size:17px}
+.ms span{font-size:15px;color:#c8d4f5}
+.ms[aria-selected=true]{background:#fff;color:#0b1f4d;border-color:#fff}
+.ms[aria-selected=true] i{background:#0866ff;color:#fff}
+.ms[aria-selected=true] span{color:#3a4a74}
+.phone{width:min(300px,78vw);aspect-ratio:9/19.5;border-radius:44px;background:#05070d;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #2a3350;position:relative;margin-inline:auto;position:sticky;top:90px}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#05070d;z-index:3}
+.scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;color:#111;position:relative;display:flex;flex-direction:column}
+.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#000}
+.ill{display:flex;flex-direction:column;height:100%;font-size:13px}
+.ill .bar{padding:44px 14px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee;font-weight:700}
+.ill .bar i{width:22px;height:22px;border-radius:50%;background:conic-gradient(#0866ff,#a033ff,#ff4f8b,#0866ff)}
+.ill .bar em{font-style:normal;margin-inline-start:auto;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#eef3ff;color:#0866ff}
+.ill .body{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.ill .b{padding:8px 11px;border-radius:14px;max-width:85%;line-height:1.5}
+.ill .b.u{background:#0866ff;color:#fff;align-self:flex-start}
+.ill .b.a{background:#f0f2f5;align-self:flex-end}
+.ill .img{align-self:flex-start;width:60%;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#dfe6f3,#b9c6de);display:grid;place-items:center;color:#4a5a7a;font-size:12px}
+.ill .in{margin:10px;padding:10px 14px;border-radius:999px;background:#f0f2f5;color:#888;display:flex;justify-content:space-between}
+.ill .wave{display:flex;gap:4px;justify-content:center;align-items:center;height:80px}
+.ill .wave s{width:6px;border-radius:4px;background:#0866ff;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.illnote{text-align:center;font-size:13px;color:#c8d4f5;margin-top:12px}
+.mtips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:40px}
+.mtips div{border-radius:16px;padding:18px;background:rgba(255,255,255,.08);font-size:15px}
+.mtips b{display:block;font-size:17px;margin-bottom:4px}
+.mlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.mlinks a{color:#fff;border-color:#fff}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -269,6 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <a href="#agent">ما هو الـ Agent</a>
       <a href="#fluency">الـ 4D</a>
       <a href="#tools">الأدوات الثلاثة</a>
+      <a href="#muse">شرح Muse</a>
       <a href="#pick">اختار الأداة</a>
       <a href="#prompt">كتابة الـ Prompt</a>
       <a href="#tech">تقنيات الـ Prompt</a>
@@ -392,6 +436,47 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <p class="lead">مفيش أداة «الأحسن في كل حاجة». الفكرة إنك تعرف كل واحدة بتلمع في إيه، وتختار حسب المهمة.</p>
     <div class="tools" id="toolCards"></div>
     <p class="note">التقييمات دي تقدير عملي لاستخدامات المكتب اليومية، مش نتيجة اختبار رسمي. الأدوات بتتحدث كل شهر تقريباً، فراجع المميزات المتاحة في الخطة اللي الشركة مشتركة فيها.</p>
+  </div>
+</section>
+
+<section class="band" id="muse" style="background:#0b1f4d;color:#fff">
+  <div class="wrap">
+    <div class="muse-top">
+      <div>
+        <p style="color:#c8d4f5;margin-bottom:8px">درس خاص · Meta AI</p>
+        <h2>Muse: الذكاء الاصطناعي اللي جوه WhatsApp وInstagram</h2>
+        <p style="font-size:18px;color:#dbe4ff">Muse Spark هو أول نموذج في عائلة Muse من Meta Superintelligence Labs، ونزل في أبريل ٢٠٢٦. هو العقل اللي بيشغّل Meta AI دلوقتي. بيفهم النص والصور والصوت، وبيقدر يستخدم أدوات وينفّذ مهام.</p>
+        <div class="where"><span>تطبيق Meta AI</span><span>meta.ai</span><span>WhatsApp</span><span>Instagram</span><span>Facebook</span><span>Messenger</span><span>Threads</span></div>
+      </div>
+      <div class="mmodes" style="grid-template-columns:1fr">
+        <div><b>Instant</b>رد سريع للأسئلة والرسايل اليومية.</div>
+        <div><b>Thinking</b>بياخد وقت يفكر، للمسائل والتحليل والمقارنات.</div>
+        <div><b>Contemplating</b>بيشغّل أكتر من Agent مع بعض للمهام المعقدة جداً. بينزل تدريجياً، وممكن ميكونش ظاهر عندك لسه.</div>
+      </div>
+    </div>
+
+    <div class="mguide">
+      <div>
+        <h3 style="font-size:24px">استخدمه خطوة بخطوة من الموبايل</h3>
+        <div class="msteps" id="msteps" role="tablist" aria-label="خطوات استخدام Muse"></div>
+      </div>
+      <div>
+        <div class="phone"><div class="scr" id="mscr"></div></div>
+        <p class="illnote" id="mnote"></p>
+      </div>
+    </div>
+
+    <div class="mtips">
+      <div><b>في الشغل استخدمه في</b>رد سريع على عميل، ترجمة رسالة، فكرة بوست، أو سؤال عن صورة وأنت برّه المكتب.</div>
+      <div><b>متستخدمهوش في</b>ملفات الشركة وتقاريرها الداخلية. دي مكانها الأداة المعتمدة من الشركة.</div>
+      <div><b>خلّي بالك في الجروبات</b>لما تكتب @Meta AI في جروب، الرسالة اللي فيها الإشارة بتروح لـ Meta. متذكرش فيها بيانات حد.</div>
+      <div><b>المميزات بتختلف حسب البلد</b>زي وضع Shopping اللي متاح في أمريكا بس، والمهام اللي بتنزل في أسواق محددة الأول.</div>
+    </div>
+    <div class="mlinks">
+      <a class="btn" href="https://www.meta.ai" target="_blank" rel="noopener">افتح meta.ai</a>
+      <a class="btn" href="https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/" target="_blank" rel="noopener">إعلان Meta الرسمي</a>
+      <a class="btn" href="https://developers.meta.com/resources/videos/multimodal-intelligence-of-muse-spark" target="_blank" rel="noopener">فيديو Meta عن Muse Spark</a>
+    </div>
   </div>
 </section>
 
@@ -597,7 +682,7 @@ if(reduce){runner.setAttribute('cx',C[0]);runner.setAttribute('cy',C[1]-R);setSt
 else requestAnimationFrame(frame);
 
 /* modules */
-const MODS=[['agent','الفرق بين Chatbot وAgent','٥ دقائق'],['fluency','مهارات الـ 4D','٧ دقائق'],['tools','Claude وChatGPT وMuse','٨ دقائق'],['pick','تختار الأداة إزاي','٥ دقائق'],['prompt','كتابة Prompt قوي','٨ دقائق'],['tech','٨ تقنيات للـ Prompt','١٢ دقيقة'],['teams','أمثلة لكل قسم','٧ دقائق'],['workflow','الشغل مع Agent','٥ دقائق'],['rules','قواعد الأمان','٤ دقائق'],['glossary','قاموس المصطلحات','٨ دقائق'],['library','كورسات مجانية','٥ دقائق'],['quiz','اختبر نفسك','٤ دقائق']];
+const MODS=[['agent','الفرق بين Chatbot وAgent','٥ دقائق'],['fluency','مهارات الـ 4D','٧ دقائق'],['tools','Claude وChatGPT وMuse','٨ دقائق'],['muse','شرح Muse خطوة بخطوة','١٠ دقائق'],['pick','تختار الأداة إزاي','٥ دقائق'],['prompt','كتابة Prompt قوي','٨ دقائق'],['tech','٨ تقنيات للـ Prompt','١٢ دقيقة'],['teams','أمثلة لكل قسم','٧ دقائق'],['workflow','الشغل مع Agent','٥ دقائق'],['rules','قواعد الأمان','٤ دقائق'],['glossary','قاموس المصطلحات','٨ دقائق'],['library','كورسات مجانية','٥ دقائق'],['quiz','اختبر نفسك','٤ دقائق']];
 $('#mods').innerHTML=MODS.map((m,i)=>`<a href="#${m[0]}"><small>الدرس ${ar(i+1)}</small><b>${m[1]}</b><em>${m[2]}</em></a>`).join('');
 
 /* parts */
@@ -683,6 +768,30 @@ const renderLib=()=>{
 $('#libF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;curF=b.dataset.f;renderLib()});
 renderLib();
 
+/* muse guide: each step plays media/muse/N.mp4 if it exists, else shows an illustration */
+const MS=[
+ ['افتح Meta AI','من تطبيق Meta AI، أو من WhatsApp: دوس على الدائرة الملونة فوق قايمة المحادثات.',`<div class="b a">أهلاً! أقدر أساعدك في إيه النهارده؟</div><div class="b u">عايز أكتب رسالة شكر لعميل</div><div class="b a">أكيد. قولي اسمه وعلى إيه بالظبط بتشكره؟</div>`],
+ ['اختار الوضع','Instant للرد السريع، وThinking لما السؤال محتاج تفكير ومقارنة.',`<div class="b u">قارن بين عرضين سعر: الأول ٤٥ ألف بضمان سنة، والتاني ٥٢ ألف بضمان ٣ سنين</div><div class="b a">بفكّر… لو حسبنا تكلفة الضمان على ٣ سنين، العرض التاني أوفر بحوالي…</div>`,'Thinking'],
+ ['اسأل بالصورة','صوّر فاتورة أو منتج أو لافتة، وابعتها واسأله عنها.',`<div class="img">صورة فاتورة</div><div class="b u">طلّعلي الإجمالي والضريبة</div><div class="b a">الإجمالي قبل الضريبة ٣٢٠٠، والضريبة ١٤٪ = ٤٤٨، والإجمالي ٣٦٤٨.</div>`],
+ ['كلّمه بالصوت','دوس على أيقونة الصوت واتكلم عادي. تقدر تقاطعه أو تغيّر اللغة في نص الكلام.',`<div class="wave">${'<s style="height:40px"></s><s style="height:70px;animation-delay:.1s"></s><s style="height:50px;animation-delay:.2s"></s><s style="height:80px;animation-delay:.3s"></s><s style="height:45px;animation-delay:.4s"></s>'}</div><div class="b a" style="align-self:center">سامعك… كمّل</div>`],
+ ['استخدمه في جروب','في أي جروب WhatsApp اكتب @Meta AI وبعدها طلبك، والرد بيظهر للجروب كله.',`<div class="b a">أحمد: محتاجين نحدد ميعاد الاجتماع</div><div class="b u">@Meta AI اقترح ٣ مواعيد الأسبوع الجاي بعد الضهر</div><div class="b a">ممكن: الاتنين ٢، الأربع ٣، أو الخميس ١…</div>`],
+ ['خلّيه ينفّذ مهمة','في التحديثات الأخيرة بقى يقدر يخطط وينفّذ مهمة من الأول للآخر. متاح في أسواق محددة الأول.',`<div class="b u">فكّرني كل يوم أحد الصبح أبعت تقرير المبيعات</div><div class="b a">تمام. هفكّرك كل أحد الساعة ٩ الصبح. تحب أجهّزلك قالب للتقرير كمان؟</div>`]
+];
+let curM=0;
+const renderMuse=()=>{
+ $('#msteps').innerHTML=MS.map((m,i)=>`<button class="ms" role="tab" id="mst${i}" aria-selected="${i===curM}" data-i="${i}"><i>${ar(i+1)}</i><div><b>${m[0]}</b><span>${m[1]}</span></div></button>`).join('');
+ const m=MS[curM];
+ $('#mscr').innerHTML=`<div class="ill"><div class="bar"><i></i>Meta AI${m[3]?`<em>${m[3]}</em>`:''}</div><div class="body">${m[2]}</div><div class="in"><span>اسأل Meta AI…</span><span aria-hidden="true">●</span></div></div>`;
+ $('#mnote').textContent='رسم توضيحي للخطوة';
+ const v=document.createElement('video');
+ Object.assign(v,{muted:true,loop:true,playsInline:true,autoplay:!reduce,controls:reduce});
+ v.setAttribute('aria-label','فيديو حقيقي للخطوة: '+m[0]);
+ v.addEventListener('loadeddata',()=>{$('#mscr').appendChild(v);$('#mnote').textContent='تسجيل حقيقي من تطبيق Meta AI'},{once:true});
+ v.src='media/muse/'+(curM+1)+'.mp4';
+};
+$('#msteps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;curM=+b.dataset.i;renderMuse();$('#mst'+curM).focus()});
+renderMuse();
+
 /* chat play */
 const play=()=>{
  const boxes=[$('#chatA'),$('#chatB')];
@@ -699,7 +808,7 @@ const TOOLS=[
  {k:'gpt',sub:'من OpenAI',good:['أدوات كتير في مكان واحد: صور، صوت، بحث، تحليل بيانات','توليد وتعديل الصور للبوستات والعروض','Voice mode للمحادثة الصوتية وأنت ماشي','Agent mode وDeep Research للمهام والبحث الطويل','Custom GPTs تعمل منها مساعد لفريقك'],
   bars:[['الكتابة',85],['الملفات الطويلة',80],['البرمجة',90],['الصور',95],['الصوت',95]],
   tip:'ابدأ بـ ChatGPT لما المهمة محتاجة صور أو صوت أو أدوات متنوعة.'},
- {k:'muse',sub:'نماذج Meta اللي بتشغّل Meta AI',good:['موجود جوه WhatsApp وInstagram وMessenger من غير تطبيق جديد','مهام سريعة من الموبايل: رد، فكرة، ترجمة','فهم الصور: صوّر فاتورة أو لافتة واسأل عنها','أفكار ومحتوى للسوشيال ميديا','مجاني ومتاح لمعظم الناس'],
+ {k:'muse',sub:'Muse Spark من Meta، بيشغّل Meta AI',good:['موجود جوه WhatsApp وInstagram وMessenger من غير تطبيق جديد','مهام سريعة من الموبايل: رد، فكرة، ترجمة','فهم الصور: صوّر فاتورة أو لافتة واسأل عنها','أفكار ومحتوى للسوشيال ميديا','مجاني ومتاح لمعظم الناس'],
   bars:[['الكتابة',75],['الملفات الطويلة',55],['البرمجة',65],['الصور',85],['الصوت',75]],
   tip:'ابدأ بـ Muse للحاجات السريعة وأنت على الموبايل أو جوه WhatsApp.'}
 ];
